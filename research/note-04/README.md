@@ -8,6 +8,8 @@ Keep the input fixed. For $x^2=6$ the real answers are $\pm\sqrt6$. The input 6 
 
 This note follows the original question in two directions. Can we choose real roots more carefully? Can we build an analytic function that retains the rationality requirement?
 
+**[Does the formula use the primes to find the primes?](no-prime-list.md)** The sum on page 4 of the guide is an interpolation of a known list. A follow-up computes $A$ from ordinary sums over integers and tests what it can do. One rounded sample distinguishes the two neighboring odd inputs. Two normalized coefficients suffice to identify every single omission from the earlier 95-prime table and, in a separate run, to recover the table starting from no labels. A control experiment skips the interpolation entirely. [Reproduction steps](no-prime-list.md#reproduce)
+
 ## Proposed results for review
 
 | Question | Finding | Argument |

@@ -4,6 +4,8 @@ Candidate constructions and proofs for review, 29 December 2026. [Overview](READ
 
 There are three different zero sets in this project. A polynomial in many variables may have real zeros above a composite integer. The entire function constructed below has real zeros exactly at the positive primes. The complex zeros of the Riemann zeta function enter through an explicit formula for the same prime weights. These statements refer to three different functions.
 
+The [follow-up on circularity](no-prime-list.md) evaluates the function beyond its initial Taylor disk without reading a prime list. It also tests which conclusions survive when the interpolation is removed.
+
 **Main point.** One can pass from a rational representation to an entire function without losing the rationality condition. All representations give the same limiting function. The speed of convergence can depend enormously on the chosen equations. In particular we obtain a fourfold logarithm for the [classical integer system](pell-height.md). This construction gives no quick way to decide that a rational fiber is empty.
 
 ## 1. Select rational solutions by an exact Fourier projection
