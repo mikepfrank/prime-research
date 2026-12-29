@@ -2,6 +2,8 @@
 
 Companion argument, 29 December 2026. We use the [spectral comparison](spectral-limit.md) and the finite circle techniques of [critical energy](critical-energy.md). The statements here concern the **limiting** law for fixed $\alpha=A/\pi\ne1$.
 
+**Later development.** The [spectral tail notes](spectral-tails.md) propose matching exponents. This earlier argument gives simpler bounds and an independent check on the direction of the estimates.
+
 Write $f_\alpha=(1-\alpha)_+$ and $M_\alpha(s)=\mu_\alpha((0,s])$. The exclusion of zero matters when $\alpha<1$.
 
 **Upper bound.** There exists $\beta_\alpha>0$ such that for small $s,t>0$,

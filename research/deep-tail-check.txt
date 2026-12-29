@@ -1,0 +1,25 @@
+Python 3.12.5  NumPy 2.3.0  SciPy 1.18.1
+PCG64 seed 20261231, binary64 SVD on the centered rectangular matrix.
+Counts pooled over trials, positive eigenvalues only. Cuts = 10^(-k).
+       k              3              6             12             18             24
+Slopes use consecutive cuts. Parentheses give paired delta-method SE.
+Sparse if fewer than 10 observations at the smaller cut.
+SE excludes finite-size, finite-scale and numerical errors.
+alpha=0.800 n=600 m=480 reps=100 p=0.104917
+  counts           4509           1556            232             39              8
+  slopes 0.1540(0.0030) 0.1378(0.0057) 0.1291(0.0145)         sparse
+alpha=0.900 n=600 m=540 reps=100 p=0.047165
+  counts           7431           3670           1242            488            181
+  slopes 0.1021(0.0015) 0.0784(0.0019) 0.0676(0.0030) 0.0718(0.0040)
+alpha=1.250 n=600 m=750 reps=100 p=0.087481
+  counts           6710           2747            614            155             37
+  slopes 0.1293(0.0017) 0.1084(0.0027) 0.0996(0.0051) 0.1037(0.0102)
+alpha=1.600 n=600 m=960 reps=100 p=0.167404
+  counts           3749            999             80              9              0
+  slopes 0.1914(0.0037) 0.1827(0.0091)         sparse         sparse
+alpha=0.800 n=1200 m=960 reps=48 p=0.104917
+  counts           4310           1557            264             46              9
+  slopes 0.1474(0.0027) 0.1284(0.0060) 0.1265(0.0136)         sparse
+alpha=1.250 n=1200 m=1500 reps=48 p=0.087481
+  counts           6574           2758            654            178             39
+  slopes 0.1257(0.0017) 0.1042(0.0029) 0.0942(0.0046) 0.1099(0.0111)

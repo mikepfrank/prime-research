@@ -1,0 +1,27 @@
+Python 3.12.5  NumPy 2.3.0  SciPy 1.18.1
+Integral checks: alpha, p, H, I, I/(2H), edge integral / pi
+ 0.1000000   3.1091717   3.0059481  18.6920172   3.1091717  1.000000000
+ 0.2732395   1.0000000   2.4603878   4.9207756   1.0000000  1.000000000
+ 0.4000000   0.5863074   2.0103258   2.3573377   0.5863074  1.000000000
+ 0.4412712   0.5000000   1.8638584   1.8638584   0.5000000  1.000000000
+ 0.6000000   0.2717906   1.3104915   0.7123586   0.2717906  1.000000000
+ 0.8000000   0.1049174   0.6409066   0.1344845   0.1049174  1.000000000
+ 0.9500000   0.0224565   0.1578236   0.0070883   0.0224565  1.000000000
+Passed 205 half-strip normal derivative comparisons.
+p=1/2, eta=.05. Symmetric deterministic quantiles.
+    R    A   roots  log|B(0)|/R      H_eta  correction   residual   exterior/R
+   16   32      20    1.8917337  1.8345522   0.0557542  0.0014272    0.4136764
+   64   32      80    1.8886014  1.8345522   0.0557542 -0.0017050    0.1520609
+  256   32     320    1.8905808  1.8345522   0.0557542  0.0002744    0.0866560
+ 1024   32    1282    1.8897565  1.8345522   0.0557542 -0.0005499    0.0742480
+ 1024  128    1282    1.8533943  1.8345522   0.0193677 -0.0005255    0.0299135
+ 1024  512    1282    1.8403320  1.8345522   0.0061999 -0.0004201    0.0165822
+Correction from truncating the exterior density at A, residual after correction.
+Exterior = maximum log|B(x+i)| on an exterior mesh. No continuum maximization.
+MC using PCG64 seed 20261230, n=600, trials=96.
+Positive eigenvalue counts pooled over trials. Floor omitted.
+ alpha  exponent     1e-02    1e-03    1e-04    1e-05    1e-06    1e-07   slope 1e-3 to 1e-6 (SE)
+ 0.400   0.58631       208       41        9        1        1        0   0.53759 (0.14082)
+ 0.600   0.27179      1977      940      422      196       95       42   0.33180 (0.01316)
+ 0.800   0.10492      6376     4235     2863     2022     1404     1006   0.15983 (0.00325)
+SE uses the paired delta method. It excludes finite-size and scale bias.

@@ -16,6 +16,7 @@ This repository follows a question posed by Michael P. Frank. It began with poly
 | What can a fixed smooth linear filter reconstruct? | [Original paper, §§4–8](site/files/Prime-Detection-and-Spectral-Resolution.pdf) and [interactive example](https://prime-spectra.netlify.app/#experiment) |
 | What changes if the sieve grows with the input? | [First audit](research/audit-01.md), [false-positive analysis](research/audit-01-extension.md) and [adaptive variant](research/note-02/moving-window.md) |
 | How much energy does spectral interpolation require? | [Second audit](research/audit-02.md), [limiting law](research/spectral-limit.md), [critical width](research/critical-energy.md) and [other widths](research/off-critical-energy.md) |
+| At what bandwidth does the limiting energy needed to reach the error floor become infinite? | [Proposed spectral exponents, proof map and numerical tests](research/spectral-tails.md) |
 | Can a nonlinear rule recover prime weights from zeros without a sieve? | [Five-page note](research/note-02/prime-moments.pdf), [detailed argument and variants](research/note-02/zero-only.md) and [scores for 251–500](research/note-02/scores-251-500.csv) |
 
 The [initial continuation draft](research/next-results.md) is preserved as written, including its original working-draft label. The audits identify which statements were checked and specify the order of limits. The [website snapshot](site/) contains the original experiment only. Updating this research archive does not deploy the website.
