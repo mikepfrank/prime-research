@@ -1,0 +1,35 @@
+python-flint 0.9.0, 832 working bits
+Positive zeros through 200: 79, last ordinate [198.0153096763 +/- 4.81e-11], omega=176
+Upper bound on omitted inverse-square sum: [0.00710855391761 +/- 1.96e-15]
+Decoded 2..500. Independent sieve agrees on all 499 entries.
+Primes 95, proper powers 19, zero weights 385
+min margin at n=256: [0.09897967895 +/- 3.89e-12]
+max radius at n=500: [0.04856792522 +/- 1.35e-13]
+python-flint 0.9.0, count at 128 bits, arithmetic at 1088 bits
+16 horizontal boxes at T=200 have positive real part, N(200)=79
+79 disjoint Hardy Z sign changes, radius 2^-960, inside the published cells
+Uniform check: (20.5 + 0.05 + 0.05 + 0.001)/417 < log(2)/14
+499 rows confirmed by induction with the whole Hadamard mass
+Smallest conservative slack at n=256: [0.09864906254 +/- 4.89e-12]
+
+python-flint 0.9.0, 832 working bits, 79 positive zeros, T=200, omega=176
+fraction bits | last unique | first ambiguous | possible exponents
+           32 |           3 |               4 | [0, 1, 2]
+           48 |           4 |               5 | [0, 1, 2]
+           64 |           5 |               6 | [0, 1, 2]
+           96 |           6 |               7 | [1, 2]
+          128 |           8 |               9 | [0, 1, 2, 3]
+          192 |          13 |              14 | [0, 2, 3]
+          256 |          21 |              22 | [0, 1, 2, 3, 4]
+          320 |          32 |              33 | [0, 4, 5]
+          384 |          50 |              51 | [0, 2, 3, 4, 5]
+          448 |          77 |              78 | [0, 4, 5, 6]
+          512 |         119 |             120 | [0, 4, 5, 6]
+          576 |         188 |             189 | [0, 5, 6, 7]
+          640 |         293 |             294 | [0, 6, 7, 8]
+          672 |         372 |             373 | [0, 1, 2, 3, 4, 5, 6, 7, 8]
+          704 |         458 |             459 | [0, 8]
+          720 |         500 |               - | -
+          736 |         500 |               - | -
+          768 |         500 |               - | -
+          800 |         500 |               - | -

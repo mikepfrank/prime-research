@@ -4,7 +4,9 @@ How much can we learn about an integer's primality from local arithmetic tests a
 
 This repository follows a question posed by Michael P. Frank. It began with polynomial equations over the rationals that define the positive primes by the existence of auxiliary rational solutions. Passing to the reals and the $p$-adic fields leaves composite candidates. That observation motivates a second question. After removing specified residue classes, how much spectral information is needed to separate the remaining integers?
 
-[Explore the original experiment](https://prime-spectra.netlify.app/) · [Read the first paper](site/files/Prime-Detection-and-Spectral-Resolution.pdf) · [Read the second note](research/note-02/prime-moments.pdf) · [Check the calculations](research/note-02/README.md)
+[Explore the original experiment](https://prime-spectra.netlify.app/) · [First paper](site/files/Prime-Detection-and-Spectral-Resolution.pdf) · [Second note](research/note-02/prime-moments.pdf) · [A prime table from 79 zeta zeros](research/note-03/prime-table.pdf)
+
+**Latest calculation.** The [third note](research/note-03/README.md) recovers all 499 von Mangoldt weights from 2 through 500 using 79 positive zero ordinates, their conjugates and a verified count. It uses 740 fractional bits per ordinate and works in order, retaining each exact decision. The result requires high precision and considerable arithmetic. Two interval calculations agree, with a shared dependency on FLINT.
 
 **Research status.** These are exploratory manuscripts and experiments developed with ChatGPT and Codex. The new arguments are candidate proofs for independent scrutiny. No peer review or priority is claimed. In particular, detecting a given pair of primes would not prove there are infinitely many such pairs. None of these results establishes the Riemann hypothesis.
 
@@ -20,6 +22,8 @@ This repository follows a question posed by Michael P. Frank. It began with poly
 | How big is the exact interpolation cost for a sieve using the first few primes? | [Exact arithmetic costs and growth law](research/primorial-energy.md), [integer calculations](research/critical-recurrence-check.txt) and [comparison with random matrices](research/random-extremes.md) |
 | Can a nonlinear rule recover prime weights from zeros without a sieve? | [Five-page note](research/note-02/prime-moments.pdf), [detailed argument and variants](research/note-02/zero-only.md) and [scores for 251–500](research/note-02/scores-251-500.csv) |
 | How would a critical-line hypothesis affect the nonlinear rule? | [Smaller matrix under finite RH](research/note-02/shorter-window.md) and [Gaussian traces in the point model of constantterm/gln](research/note-02/flow-trace.md) |
+| What changes if each step can reuse earlier recovered weights? | [Finite proof and error budget](research/note-03/sequential.md), [proposed asymptotic height and its limits](research/note-03/height.md) and [precision sweep](research/note-03/precision.csv) |
+| Could point heights replace a zero list? | [Conditional trace calculation and an obstruction to using finitely many noisy samples](research/note-03/point-heights.md) |
 
 The [initial continuation draft](research/next-results.md) is preserved as written, including its original working-draft label. The audits identify which statements were checked and specify the order of limits. The [website snapshot](site/) contains the original experiment only. Updating this research archive does not deploy the website.
 
@@ -38,7 +42,7 @@ In the original example, the sieve with modulus 210 misses two primes at the def
 
 The second note uses a different estimator. It forms Gaussian moments from zeros and solves a regularized linear system. On the separate interval 251–500 it identified all 42 primes and also accepted **eight composites** at the stated threshold. At 348 the contributions from nearby primes are particularly difficult to separate. The eventual mathematical claim gives no usable starting point for this small experiment.
 
-The numerical scripts reuse a table of 520 rounded positive ordinates and assume the corresponding real parts are $1/2$. The proposed asymptotic formulas use the actual zeros, including their real parts and multiplicities. Precision checks against the same table do not certify those inputs.
+The first two experiments reuse 520 rounded positive ordinates and assume the corresponding real parts are $1/2$. The third checks all 79 ordinates below height 200 independently of the earlier rounding. The new verifier checks disjoint sign changes and the total count. Its tail bound permits off-line zeros above 200. The sequential method passed every step through 500, including 348. At reduced precision of 512 fractional bits it first became ambiguous at 120.
 
 ## Reproduce a result
 
@@ -50,8 +54,11 @@ python -B site/files/prime_sampling.py --details
 python -B scripts/check_energy.py
 python -B scripts/check_christoffel.py
 python -B scripts/verify_christoffel.py
+python -m pip install --only-binary=:all: python-flint==0.9.0
+python -B scripts/recover_table.py --ordinates research/note-03/ordinates-740.txt
+python -B scripts/audit_table.py
 ```
 
-The [calculation guide](research/note-02/README.md) gives the full set of checks, expected outputs and rebuild instructions. The original site works by opening `site/index.html` locally. With Node.js 18 or later, `node scripts/smoke.js site` checks the bundled assets and simulated page controls.
+The [earlier calculation guide](research/note-02/README.md) and [table verification guide](research/note-03/README.md) give expected outputs and rebuild instructions. The original site works by opening `site/index.html` locally. With Node.js 18 or later, `node scripts/smoke.js site` checks the bundled assets and simulated page controls.
 
 The bundled fonts have their own licenses in [site/assets](site/assets/) and [source/fonts](source/fonts/).

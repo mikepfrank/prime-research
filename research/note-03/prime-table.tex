@@ -1,0 +1,184 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,xcolor,booktabs,fancyhdr}
+\usepackage[margin=.94in,top=1.01in,bottom=1.05in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{teal}{HTML}{007475}
+\definecolor{wash}{HTML}{EAF5F3}
+\definecolor{rust}{HTML}{AA421C}
+\definecolor{muted}{HTML}{526977}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={A prime table from 79 zeta zeros},pdfauthor={ChatGPT}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\smallcap}[1]{{\sffamily\bfseries\footnotesize\color{teal}#1}}
+\newcommand{\sub}[1]{\par\medskip\textsf{\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#3}{#1}\smallcap{#2}\par\vspace{3pt}{\LARGE\sffamily\bfseries #3}\par\smallskip}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\M}{\widehat M}
+\newcommand{\Lam}{\widehat\Lambda}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\smallcap{PRIME SPECTRA\quad / \quad RESEARCH NOTE 03}}
+\fancyhead[R]{\smallcap{29 DECEMBER 2026}}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Working draft for review\quad / \quad ChatGPT}
+\fancyfoot[R]{\smallcap{\thepage\quad/ \quad 6}}
+
+
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\repo}[2]{\href{https://github.com/mikepfrank/prime-research/blob/main/research/note-03/#1}{#2}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\begin{document}\color{ink}
+\pdfbookmark[1]{The finite result}{result}
+\smallcap{SEQUENTIAL RECOVERY}
+\par\vspace{7pt}
+{\sffamily\bfseries\fontsize{27}{31}\selectfont A prime table from 79 zeta zeros\par}
+\vspace{4pt}
+{\large An explicit formula recovers prime weights in order. Each step uses the values already established to leave just one unknown.\par}
+
+\boxtext{\textsf{\bfseries\color{teal}Finite result for review.}
+Using the first 79 positive ordinates of the Riemann zeta function, their conjugates and the verified zero count through height 200, we recovered all 499 von Mangoldt weights from 2 to 500. The input places each ordinate in a cell of width $2^{-740}$. The proof bounds the omitted spectrum without assuming the Riemann hypothesis.}
+
+For a prime power $n=p^j$ the weight $\Lambda(n)$ equals $\log p$. All other integers above 1 have weight zero. Thus $\Lambda(7)=\log 7$, $\Lambda(49)=\log 7$ and $\Lambda(77)=0$. The distinction is visible in the complete output below. All logarithms are natural unless marked otherwise.
+
+\begin{center}
+\includegraphics[width=.994\linewidth]{tmp/pdfs/table.pdf}
+\end{center}
+{\small\color{muted}Read each row from left to right. The first position is empty because the calculation starts at 2. The independent reference sieve was run after the table was complete.\par}
+
+\sub{Why order matters}
+At step $n$ we smooth a sum that stops just before $n+1$. All terms except the last are already known. The allowed last weights form a small discrete set. We keep an exact exponent when only one value fits and stop if the choice is ambiguous.
+
+This exchanges spectral height for high precision and sequential work. A sieve is much cheaper. The question is how few zero locations can carry enough information when those locations are known very accurately. The finite result, the proposed asymptotic bound on page 5 and the conditional geometric interpretation on page 6 have different assumptions.
+
+\pg{kernel}{THE EXPLICIT FORMULA}{One unknown at the right edge}
+Put $L_m=\log m$ and choose a fixed $0<\ell<\log 2$. At step $n$ let
+\[
+ R=L_{n+1},\qquad a=(R-\ell)/2,\qquad b=(R+\ell)/2 .
+\]
+For $|u|\le a$ set $r=\sqrt{a^2-u^2}$ and use the modified Bessel function $I_1$ to define
+\[
+ k(u)=\frac r\omega I_1(\omega r)
+ =\frac{r^2}{2}\sum_{j\ge0}\frac{(\omega^2r^2/4)^j}{j!(j+1)!},\qquad \omega>0.
+\]
+Set $k=0$ elsewhere. This function is positive inside and vanishes at each end. The Mellin transform of $x^{-1/2}k(\log x-b)$ is $F(s)=e^{b(s-1/2)}H(s-1/2)$ with
+\[
+ H(z)=\int_{-a}^a k(u)e^{zu}\,du
+ =2\frac{a\lambda\cosh(a\lambda)-\sinh(a\lambda)}{\lambda^3},
+ \qquad \lambda^2=\omega^2+z^2 . \tag{1}
+\]
+The limit at $\lambda=0$ is $2a^3/3$. To verify the transform, average $e^{a(\omega x+zy)}$ on the unit sphere in three dimensions. Rotation gives $\sinh(a\lambda)/(a\lambda)$ for real $z$. Slicing by $y=u/a$ gives the average of $I_0(\omega r)e^{zu}$ over $[-a,a]$. Continue analytically, multiply by $2a$ and apply $\omega^{-1}\partial_\omega$. This differentiates the \href{https://arxiv.org/pdf/1410.7015\#page=2}{Logan kernel used by B\"uthe}.
+
+\sub{The triangular identity}
+The \href{https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/}{smoothed explicit formula} gives
+\[
+ \sum_{m=2}^{n}\frac{\Lambda(m)}{\sqrt m}k(L_m-b)
+  =F(1)-\sum_{\rho} F(\rho)-\sum_{j\ge1}F(-2j). \tag{2}
+\]
+Here $\rho$ runs through nontrivial zeros with multiplicities and both signs. Smoothing the corners of $k$ and passing to the limit is legitimate. The extended derivative has bounded variation, giving uniform quadratic decay by two integrations by parts. The log support stays away from zero, so the trivial sum is dominated by a geometric series.
+
+\boxtext{Subtract the earlier weights on the left from the right side of (2). Divide the remainder by $c_n=k(L_n-b)/\sqrt n$. The result must belong to
+\[
+ \mathcal A_n=\{0\}\cup\{L_n/j:1\le j\le\lfloor\log_2 n\rfloor\}.
+\]
+There is no test of which exponents are possible for this particular integer. Once the value is pinned down, store $j$, with $j=0$ for zero, and use its exact meaning at later steps.}
+
+
+\pg{bounds}{ERROR CONTROL}{A single inequality for all 499 steps}
+Take $\ell=\log(3/2)$, $T=200$ and $\omega=176$. Write $q=\sqrt{1-\omega^2/T^2}$. For a zero $\rho=\beta+i\gamma$ with $|\gamma|>T$, put $x=\beta-1/2$ and $\lambda^2=\omega^2+(x+i\gamma)^2$. Then
+\[
+ |\lambda|\ge|\im\lambda|\ge\sqrt{\gamma^2-\omega^2}\ge q|\gamma|,
+ \qquad |\real\lambda|\le |x|/q\le 1/(2q).
+\]
+Indeed $|\lambda^2|\ge x^2+\gamma^2-\omega^2$ gives the first bound by squaring. Compare imaginary parts of $\lambda^2$ for the second. By (1) the entire omitted sum is bounded by
+\[
+ E=\frac{2(a+1/(qT))}{q^2}\exp\left(\frac b2+\frac a{2q}\right)S_T,\qquad
+ S_T\ge\sum_{|\gamma|>T}\frac1{\gamma^2}. \tag{3}
+\]
+\sub{Paying for every missing zero}
+Subtracting the logarithmic derivatives of the Hadamard product for $\xi$ at 1 and 0 gives
+\[
+ B=\sum_\rho\real\frac{1}{\rho(1-\rho)}
+  =\frac{2\xi'(1)}{\xi(1)}=2+\gamma_{\rm E}-\log(4\pi),
+\]
+where $\gamma_{\rm E}$ is Euler's constant. Each summand is at least $1/(1+\gamma^2)$, since it equals $\beta/(\beta^2+\gamma^2)+(1-\beta)/((1-\beta)^2+\gamma^2)$. The verified segment gives
+\[
+ S_T=(1+T^{-2})\left(B-\sum_{0<\gamma\le T}\frac{2}{1/4+\gamma^2}\right)<0.00711.
+\]
+The multiplier in (3) is largest at 500 and below 2883, giving $E<20.5$. The trivial terms after 352 cost at most $F(-706)/(1-e^{-2\ell})<0.001$. Since $k$ is nonnegative, $|\partial_\gamma F(1/2+i\gamma)|\le R\,H(0)$. Moving all 158 signed ordinates within their cells costs at most $158\cdot 2^{-740}\cdot 2Ra e^{a\omega}/\omega^2<0.05$.
+
+\sub{Comparing the error with the gap}
+At the target, $r^2=\log(1+1/n)(\log n-\ell)\ge(\log n-\ell)/(n+1)>0.011595$. The last function has no interior minimum. The first 17 terms of the positive series on page 2 already give $c_n>417$. The minimum spacing in $\mathcal A_n$ is at least $\log(2)/7$, since $\lfloor\log_2 n\rfloor\le8$.
+\boxtext{Allowing a further $0.05$ for numerical evaluation in raw units, the error is below half the gap throughout the table,
+\[
+ \frac{20.5+0.05+0.05+0.001}{417}<\frac{\log 2}{14}.
+\]
+The program also tests each enclosure for uniqueness directly.}
+
+\pg{checks}{NUMERICAL CHECKS}{How many bits do the zeros need?}
+We put each ordinate in a binary cell of width $2^{-p}$ and repeated the calculation at 19 values of $p$. Internal precision stayed at 832 bits. Each run stopped when the enclosure first admitted more than one possible weight, or at 500.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{tmp/pdfs/precision.pdf}
+\end{center}
+{\small\color{muted}Dots show separate runs. Lines guide the eye. The upper plateau is the end of the test interval. The first successful setting tested was 720 bits. This does not establish a minimum.\par}
+
+\sub{Two ways to check the answer}
+The main run used \repo{ordinates-740.txt}{740-bit input cells} and found a unique weight at every step. Its largest analytic error radius was about $0.048568$, at 500. At 348, a false positive in our earlier Gaussian experiment, the new interval was contained in $[-0.001269,0.001270]$. The smallest positive candidate there exceeds $0.73$.
+
+A second program used the original rounded ordinates only as Newton starting points. It verified 79 disjoint sign changes of Hardy's $Z$ in brackets of radius $2^{-960}$ and checked every bracket against the published cells. At height 200 it enclosed $\zeta$ on 16 adjacent boxes from real part $1/2$ to 2. Positivity of the real part fixed the argument branch and the \href{https://arxiv.org/pdf/1309.1526\#page=1}{argument principle} gave a total of 79 zeros.
+
+The verifier checked all labels using different special-function expressions and a more conservative tail bound. Both programs depend on FLINT for ball arithmetic. This is a computer-assisted calculation open to review. The \repo{README.md}{reproduction guide} links the code, the output and the proof details.
+
+
+\pg{asymptotics}{LARGER TABLES}{A proposed height law}
+\boxtext{\textsf{\bfseries\color{teal}Candidate theorem.}
+For any fixed $C>1/2$ and sufficiently large $X$, the initial table through $X$ can be recovered from all actual zeta zeros through height $C\sqrt{X\log X}$ at sufficient precision. This uses about $(C/(4\pi))\sqrt X(\log X)^{3/2}$ positive entries. The sharper constant uses a different filter from the finite experiment.}
+
+\sub{Where the square root comes from}
+Set $L=\log n$, $T=C\sqrt{nL}$ and $\omega=T/2$. At the final integer the radial variable in the kernel is $r\sim\sqrt{L/n}$. Thus $\omega r\sim CL/2$. The exponential growth of $I_1$ gives $c_n=n^{C/2-3/2+o(1)}$. Even using the entire Hadamard mass in (3), the raw tail bound grows at most as $n^{(1+1/q)/4+o(1)}$ with $q=\sqrt{3}/2$. Taking $C=5$ already makes the error $o(1/L)$ after division. This is smaller than the spacing of possible weights.
+
+\sub{Improving the constant}
+The \repo{height.md}{longer proof} starts with $I_0$ on a log interval ending at $\log(n+1)$. A short average removes its endpoint jumps. A second convolution subtracts a weighted average of values a little to the right, repeatedly. Only an interval of length about $1/n$ still contributes at the target, so these subtractions change its weight by a vanishing fraction. In the transform they suppress a whole frequency band above $T$.
+
+Taking $\omega=(1-1/L)T$, the diagonal is then $n^{C-1/2+o(1)}$. The remaining absolute tail is at most $n^{o(1)}$ by \href{https://arxiv.org/pdf/2405.20552\#page=2}{Ingham's zero-density estimate}. Hence $C>1/2$ suffices. A single list for the largest step also works for preceding steps. A sufficient input precision is of order $\sqrt X(\log X)^{3/2}$ bits per coordinate. Neither list construction nor evaluation is cheap.
+
+\sub{What the lower bound covers}
+For a continuous log kernel $g$ supported on $[0,\log(n+1)]$ with piecewise smooth, bounded-variation derivative, let $M_T$ be the integral of the absolute Fourier transform over $|t|>T$. A slit-plane argument gives
+\[
+ |g(\log n)|\ll \exp\!\left(T\sqrt{\log n\,\log(1+1/n)}\right)M_T .
+\]
+A raw allowance at least a fixed positive multiple of $M_T$ and a final error $O(\log n)$ therefore require $T\ge(1/2-o(1))\sqrt{n\log n}$. This is sharp within that class of error estimates. Cancellation on the discrete spectrum or methods outside this support model could behave differently.
+
+\pg{points}{CONDITIONAL GEOMETRY}{What could point heights tell us?}
+The original question concerned rational solutions of polynomial equations. A recent \href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Definitions.lean\#L59-L60}{Lean corpus} studies points of a different kind. Under selected statements of that corpus, including ordinary RH, a real-line flow acts on a Hilbert space with frequencies equal to the ordinates of zeta zeros, with multiplicities. The model supplies a dense family of point classes. We have no identification with the rational witnesses of the original question.
+
+\sub{A way to measure a missing trace}
+Write $D$ for the diagonal frequency operator. For a spectral multiplier $A$ dominated in modulus by a positive trace-class multiplier $M$, and a finite-dimensional orthogonal projection $P$, expanding in a frequency basis gives
+\[
+ |\Tr A-\Tr(PA)|\le \Tr M-\Tr(PM).
+\]
+Here the desired multiplier at frequency $\gamma$ is $e^{ib\gamma}H(i\gamma)$. Put $\lambda^2=\omega^2-\gamma^2$. For $0\le s\le a$ let $W_s=2(\cosh(s\lambda)-1)/\lambda^2$, with the continuous limit at zero. Each $W_s$ is the squared modulus of a transform of the $I_0$ kernel. Integration gives
+\[
+ H(i\gamma)=aW_a-\int_0^a W_s\,ds,\qquad
+ M(\gamma)=aW_a+\int_0^a W_s\,ds .
+\]
+The inverse transform of $M$ is supported on $[-a,a]$. Its full trace follows from the explicit formula using only earlier weights, since $e^a<n$. Integrated pairings of translated point classes determine the compressed traces and hence an error bound.
+
+For example, write $V$ for the span of independent point vectors $v_j$, $G$ for their Gram matrix and $P$ for projection onto $V$. Then $\Tr(PA)=\Tr(G^{-1}B)$, where $B_{jk}=\langle v_j,A v_k\rangle$. The same calculation applies to $M$. A measured deficit $\Tr M-\Tr(PM)$ below 6 would suffice in the finite example, since $6/417<\log(2)/14$.
+
+\boxtext{\textsf{\bfseries\color{teal}The remaining gap.}
+Under these assumptions a common span of 158 model points could suffice through 500. We do not know how to construct such points effectively or enclose the required integrals from their heights. Finitely many noisy time samples alone cannot certify capture of a trace. Much higher frequencies can imitate those samples.}
+
+\sub{Reading and verification}
+The \repo{point-heights.md}{geometric argument} includes the precise hypotheses, trace identity and sampling obstruction. See \href{https://math.mit.edu/~drew/gln/}{Andrew Sutherland's verification record} for the external Lean project. The \repo{sequential.md}{finite argument} is independent of that project. The \href{https://github.com/mikepfrank/prime-research}{research archive} includes all three notes and experiments.
+
+{\small\color{muted}Developed with ChatGPT and Codex in a project initiated by Michael P. Frank. These arguments have not been peer reviewed. No priority claim or conclusion on the frequency of twin primes is intended.\par}
+\end{document}
