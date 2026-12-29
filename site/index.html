@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local tests and spectral resolution for the primes</title>
+<meta name="description" content="A mathematical research note and reproducible experiment on Diophantine tests, the Riemann zeta zeros, and spectral reconstruction of the primes.">
+<meta name="theme-color" content="#f9f8f2">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/data.js"></script><script defer src="assets/site.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="frame"><a class="brand" href="#top"><img src="assets/mark.svg" width="34" height="34" alt="">Prime spectra</a>
+<nav aria-label="Sections"><a href="#note">Findings</a><a href="#experiment">Experiment</a><a href="#files">Files</a></nav></header>
+<main id="main">
+<section class="frame hero">
+<div class="intro">
+<p class="meta">Number theory <span></span> December 28, 2026</p>
+<h1>Local tests and<br>spectral resolution<br><em>for the primes</em></h1>
+<p class="dek">Which composites pass every local test for primality? How much of the Riemann zeta spectrum does it take to distinguish primes from their neighbors?</p>
+<div class="actions"><a class="cta" href="files/Prime-Detection-and-Spectral-Resolution.pdf">Read the paper <span aria-hidden="true">↗</span></a>
+<a class="secondary" href="#experiment">Explore the data <span aria-hidden="true">↓</span></a></div>
+</div>
+<figure id="wheel" class="js" aria-label="Residues of 101 through 250 after five successive sieves">
+<div id="radial"></div>
+<figcaption><div class="key"><i></i>Prime<i></i>Composite</div><span>Read inward as the sieve removes multiples of 2, 3, 5 and 7.</span></figcaption>
+</figure>
+<noscript><p>The figures use JavaScript. The paper, Python program and data are available under <a href="#files">Files</a>.</p></noscript>
+</section>
+
+<section class="frame findings" id="note">
+<div class="section-label">01 &nbsp; / &nbsp; Findings</div>
+<div class="two">
+<article><h2>When local tests agree</h2>
+<p>Suppose a polynomial has a rational solution exactly when its first coordinate is a positive prime. The note argues that a positive proportion of composites still have solutions over the reals and every <i>p</i>-adic field. Those solutions can differ from field to field.</p>
+<a href="files/Prime-Detection-and-Spectral-Resolution.pdf#page=2">Local solvability <span>pp. 2–3 ↗</span></a>
+</article>
+<article><h2>A limit on resolution</h2>
+<p>For the smooth linear filters studied here, the critical height coefficient is <span class="formula">πφ(W) / W</span>. The fraction of residue classes left by a sieve determines the threshold. Closely spaced survivors can make the required filter weights very large.</p>
+<a href="files/Prime-Detection-and-Spectral-Resolution.pdf#page=4">Sampling and stability <span>pp. 4–8 ↗</span></a></article>
+</div>
+</section>
+<section id="experiment"><div class="frame">
+<div class="section-label">02 &nbsp; / &nbsp; Experiment</div>
+<h2>Can the zeros pick out the primes?</h2>
+<p>First keep only integers coprime to a modulus <i>W</i>. For each survivor, the Python experiment combines zeta zeros into a score. An ideal score is 1 at a prime, ½ at a prime square and 0 at integers with two or more distinct prime divisors.</p>
+<div class="js controls">
+<div><div class="caption">Sieve modulus <i>W</i></div>
+<div id="mods" role="group" aria-label="Sieve modulus"></div></div>
+<div><label class="caption" for="threshold">Decision threshold <output id="out" for="threshold">0.75</output></label>
+<input id="threshold" type="range" min="0" max="1.10" step="0.01" value="0.75"></div>
+<button id="reset">Reset</button>
+</div>
+<div class="js panel">
+<div id="stats" aria-live="polite"></div>
+<div id="graph"><svg id="plot" role="img" aria-label="Reconstruction scores by integer. The horizontal line is the decision threshold."></svg></div>
+<div class="linekey"><div class="key"><i></i>Prime<i></i>Composite</div><span>Dashed line = threshold</span></div>
+<div id="inspect"><button id="prev" aria-label="Previous surviving integer">←</button><div id="readout" role="status"></div><button id="next" aria-label="Next surviving integer">→</button></div>
+</div>
+<p class="js summary" id="outcome"></p>
+<p class="small">These are precomputed scores from 101 through 250. A score must strictly exceed the threshold to count as prime. The zero budget counts positive ordinates through the maximum cutoff for 250. Each integer uses its own cutoff. Taper width is fixed at 0.20.</p>
+<details><summary>How to interpret the experiment</summary>
+<p>At the paper’s threshold of 0.75, the first four moduli find all 28 primes without false positives. At <i>W</i> = 210, the rule misses 107 and 193. Lowering the threshold to 0.62 happens to separate this sample. Choosing the threshold after seeing the data provides no guarantee on a new interval.</p>
+<p>The theoretical bound concerns the mean-square reconstruction of the von Mangoldt function in a fixed family of filters. It places no limit on arbitrary primality tests. The shift from individual primes to pairs still requires a separate correlation estimate.</p></details>
+</div></section>
+<section class="frame files" id="files">
+<div class="section-label">03 &nbsp; / &nbsp; Files</div><h2>Read and reproduce</h2>
+<a href="files/Prime-Detection-and-Spectral-Resolution.pdf"><b>Research note</b><span>Proofs, numerical checks and references</span><small>11 pages · PDF &nbsp; ↗</small></a>
+<a href="files/prime_sampling.py" download><b>Python experiment</b><span>Includes the first 520 positive zero ordinates</span><small>Python 3 · PY &nbsp; ↓</small></a>
+<a href="files/scores.csv" download><b>Reconstruction data</b><span>All 150 integers across five moduli</span><small>750 rows · CSV &nbsp; ↓</small></a>
+<details><summary>Run the experiment locally</summary>
+<p>Download the Python file. Install NumPy and SciPy, then run the following commands in the folder containing the file. On Windows, use <code>py</code> in place of <code>python</code> if needed.</p>
+<pre><code>python -m pip install numpy scipy
+python prime_sampling.py --details</code></pre>
+<p>To regenerate the zeta zeros, also install <code>mpmath</code> and add <code>--recompute</code> to the second command. Small differences in the last decimal places can occur.</p></details>
+<details><summary>Reading notes and status</summary>
+<p>This exploratory manuscript was generated with ChatGPT. The arguments have not been peer reviewed, and no claim of priority is made. The questions about twin primes are open. In the overview, the discussion of prime pairs is in section 8 on page 10. Section 9 covers context and sources. The numerical threshold uses a real, even taper.</p></details>
+</section></main>
+<footer class="frame"><span>Prime spectra &nbsp; / &nbsp; Exploratory mathematics</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

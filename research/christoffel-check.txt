@@ -1,0 +1,21 @@
+Python 3.12.5  NumPy 2.3.0  SciPy 1.18.1
+Threshold > 0.75. Both targets must lie in the listed interval.
+Real parts 1/2 assumed numerically. Arithmetic reference uses independent LS.
+
+251..500: 42 primes out of 250 integers
+degree 13..17, h 2.1196..2.6870, max height 770.5804, positive zeros 468
+max |moment error| 0.0007651, max |mass - direct| 0.0002199, max condition 613.8
+min prime: n=479, score=1.00295391, mass=6.1899312, Lambda=6.1717006
+max composite: n=348, score=1.67422859, mass=9.7979247, Lambda=0.0000000
+max mass error: n=348, score=1.67422859, mass=9.7979247, Lambda=0.0000000
+k=1 true 42, called 50, misses [], false positives [270, 282, 312, 348, 352, 360, 432, 462]
+k=2 true 7, called 7, misses [], false positives []
+
+101..250: 28 primes out of 150 integers
+degree 9..13, h 1.6081..2.1168, max height 448.8416, positive zeros 234
+max |moment error| 0.003703, max |mass - direct| 0.001104, max condition 248.7
+min prime: n=211, score=1.00689657, mass=5.3887676, Lambda=5.3518581
+max composite: n=228, score=1.50123343, mass=8.1507151, Lambda=0.0000000
+max mass error: n=228, score=1.50123343, mass=8.1507151, Lambda=0.0000000
+k=1 true 28, called 35, misses [], false positives [102, 108, 168, 192, 198, 228, 240]
+k=2 true 9, called 9, misses [], false positives []

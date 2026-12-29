@@ -1,0 +1,9 @@
+# Preserve the bytes of archived releases and generated data across platforms.
+* text=auto eol=lf
+site/** -text
+source/** -text
+research/*.txt -text
+*.csv -text
+*.pdf binary
+*.ttf binary
+*.png binary

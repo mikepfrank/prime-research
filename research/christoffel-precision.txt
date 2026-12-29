@@ -1,0 +1,13 @@
+45 decimal digits, multiprecision recurrence vs binary64 closed form.
+All runs use the same rounded zeros. Spot checks only.
+    n   max moment diff    mass diff    normalized score  primes at n-1,n+1
+  101        5.67e-13     7.41e-14         1.025295596   0,0
+  228        1.55e-12     1.56e-12         1.501233427   1,1
+  251        1.18e-12     8.78e-14         1.006279576   0,0
+  270        2.35e-12     1.36e-12         1.321209498   1,1
+  289        3.63e-12     5.95e-14         0.505183801   0,0
+  348        2.33e-12     7.17e-13         1.674228595   1,1
+  352        4.23e-12     1.45e-12         0.852641856   0,1
+  360        3.59e-12     2.69e-12         0.848097795   1,0
+  479        7.21e-12     6.43e-15         1.002953905   0,0
+  500        3.38e-12     4.46e-13         0.082754839   1,0

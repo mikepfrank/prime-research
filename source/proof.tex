@@ -1,0 +1,330 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,graphicx,microtype}
+\usepackage[left=.94in,right=.94in,top=1.02in,bottom=1.01in]{geometry}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{accent}{HTML}{006F70}
+\definecolor{faint}{HTML}{EAF5F3}
+\definecolor{rust}{HTML}{AA471F}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Local tests and spectral resolution for the primes},pdfauthor={ChatGPT}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.14}
+\linespread{1.045}
+\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\ph}{\varphi}\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\lab}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\start}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{#1}\lab{\small #1}\par\vspace{2pt}{\LARGE\sffamily\bfseries #2}\par\vspace{4pt}}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{faint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\sub}[1]{\par\medskip\lab{#1}\par\nobreak}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{document}\color{ink}
+\pdfbookmark[1]{Overview}{overview}
+\lab{RESEARCH NOTE \quad / \quad 28 DECEMBER 2026}
+\par\vspace{7pt}
+{\sffamily\bfseries\fontsize{29}{32}\selectfont Local tests and spectral\\resolution for the primes\par}
+\vspace{4pt}
+{\large What can one learn from a polynomial whose rational solutions project exactly onto the positive primes?}\par
+\medskip
+Write $D_K(t)$ for solvability of a fixed finite system of polynomial equations over a field $K$, with $t$ fixed and all other coordinates free. Assume
+\[
+                   D_\Q(r)\quad\Longleftrightarrow\quad r\in\{2,3,5,7,\ldots\}.
+\]
+The recent Diophantine definition of $\Z$ in $\Q$ gives such systems [1]. The arguments below start from this property and examine how much survives in other fields. A separate calculation asks how to recover prime information from the zeros of $\zeta$.
+\boxtext{\lab{Local obstruction.} For some fixed integer $W\ge1$, every sufficiently large integer coprime to $W$ passes the test in $\R$ and in every $\Q_p$. Among these inputs the proportion that pass over $\Q$ tends to zero. This holds for \emph{every} such system, including singular and noncompact ones.}
+\boxtext{\lab{Spectral resolution.} Fix $W$ in advance. For smooth linear sums over zeta zeros, with a profile chosen by $n\bmod W$, the infimum of the height coefficient $c$ for perfect leading-order mean-square recovery of the von Mangoldt function on the surviving classes is
+\[
+                            c_*=\pi\,\frac{\ph(W)}{W}.
+\]
+Here the sum uses zeros of height at most $cn$. Above $c_*$ there is an explicit construction. Below it, at least a fraction $1-c/c_*$ of the leading mean-square signal is lost.}
+The density $\ph(W)/W$ appears twice for a concrete reason. The local argument leaves whole residue classes unresolved. In the spectral calculation, their number is the dimension of a matrix that must have full rank. The spectral calculation uses only the residue classes, and $W$ need not be unique. Section 6B shows that even a fixed percentage of extra bandwidth can require very large filter weights as the density shrinks.
+
+\sub{Scope and status}
+These are proposed deductions from classical theorems, with proofs and a small reproducible experiment. No priority claim or external review is implied. The deductions do not require the Riemann hypothesis or the new OpenAI frameworks. Section 9 explains the connection to those manuscripts and isolates the remaining twin-prime problem.
+
+\start{01  /  LOCAL SOLVABILITY}{Why the local tests admit composites}
+\textbf{Proposition 1.} Suppose $D_\Q(q)$ holds for all sufficiently large primes $q$. There exist integers $N,W\ge1$ such that for all $n>N$,
+\[
+        (n,W)=1 \quad\Longrightarrow\quad D_{\R}(n)
+        \ \text{and}\ D_{\Q_p}(n)\ \text{for every prime }p .
+\]
+We can take $W$ squarefree. Clear denominators in the equations once and for all.
+
+\sub{A. The real place}
+By Tarski--Seidenberg, the projection of the real solution set is semialgebraic. In one real dimension this means a finite union of points and intervals. It contains an unbounded sequence of primes, hence contains an entire positive ray.
+
+\sub{B. Inputs that are units at the place being tested}
+Uniform elimination of valued-field quantifiers [2] gives finitely many fixed nonzero polynomials $P_j\in\Z[t]$ such that the truth of $D_{\Q_p}(t)$ depends on $t$ only through valuations and finite-precision angular components of $P_j(t)$. The residual formula can still refer to $p$ through its residue rings. The list of polynomials works simultaneously for all $p$.
+
+Away from the roots of these polynomials, those data are locally constant in $\Q_p$. Increase $N$ to exclude their finitely many positive integer roots. If $p\nmid n$, then primes $q$ can be found arbitrarily close to $n$ in $\Q_p$, by Dirichlet's theorem applied to $n\bmod p^k$. For such a large prime, $D_{\Q_p}(q)$ holds by extension of scalars from $\Q$. Local constancy gives $D_{\Q_p}(n)$.
+
+\sub{C. Inputs divisible by the place being tested}
+The following is one fixed sentence in the language of valued fields, writing $v$ for the normalized valuation and using the same equations in $D$ throughout.
+\[
+ \big[\exists u\, (v(u)=1\ \land D(u))\big]\ \Longrightarrow\
+ \big[\forall z\, ((z\ne 0\ \land v(z)>0)\ \Longrightarrow D(z))\big].
+\]
+It holds in $\Fp((t))$. A uniformizer $u$ gives the same field $\Fp((u))$. Substituting any nonzero $z$ of positive valuation for $u$ in Laurent series defines a field embedding, since the series converge and their leading terms cannot cancel. It fixes the prime field and transports every witness at $u$ to a witness at $z$.
+
+Ax--Kochen--Ershov transfer [3] gives the same sentence in $\Q_p$ outside a finite set of primes. The antecedent holds there with $u=p$ for every sufficiently large prime $p$. Put all exceptions into $W$ and combine A--C. \hfill$\square$
+
+\sub{What depends on the equation}
+No explicit value of $W$ is extracted here. The argument needs no restriction on the number of auxiliary variables or on singularities. The exceptional primes can depend on the chosen equations. The calculation works for finite systems because each transported point satisfies all of their polynomial equalities at once.
+
+\start{02  /  CONSEQUENCES}{How sharp is the obstruction?}
+\lab{Simultaneous patterns.} For a finite set of shifts $H$, write $\nu_p(H)$ for the number of residues they occupy modulo $p$. If no $p$ is completely occupied, the Chinese remainder theorem gives a positive density
+\[
+                 \prod_{p\mid W}\left(1-\frac{\nu_p(H)}{p}\right)
+\]
+of inputs $n$ with all $n+h$ coprime to $W$. Apart from finitely many inputs, all the equations for these shifts have witnesses at every place. Almost all such $n$ have \emph{every} $n+h$ composite, by the prime number theorem and a union bound. This includes $H=\{0,2\}$. The local witnesses may vary with the place. Nothing here asserts their compatibility with a common rational tuple.
+
+\sub{A finite list of excluded primes can be genuine}
+In the class of finite systems one can arrange exactly the indicated local test on large positive integers for \emph{any} chosen squarefree $W$. First allow either the original prime test or the equation
+\[
+                     (y^2-13)(y^2-17)(y^2-221)=0 .
+\]
+The latter has no rational solution and a solution at every place. For odd $p\nmid221$, two nonsquare units have square product. At $13$ use $17$, at $17$ use $13$, and at $2$ use $17\equiv1\bmod8$. Real solvability is immediate.
+
+For each $p\mid W$ also require $t=p$ or $1/t\in\Z_{(p)}$, using the existential system of Poonen [4] for the latter, including an equation for the inverse. Its trace conditions force $p$-integrality even over $\Q_p$. For $p\nmid n$ they have a rational witness. This proves the claim. Disjunctions can be encoded with a selector $e^2=e$. Keep simultaneous equations separate. Combining by sums of squares can change the local tests.
+
+\sub{A second restriction, on the degree of one equation}
+The least total degree of a single defining polynomial is four. The upper bound follows from [1] by introducing variables for intermediate products and summing squared quadratic equations. For the lower bound, take an irreducible factor carrying infinitely many first coordinates, homogenize, and write $t=X_1/X_0$. A unirational variety with nonconstant $t$ is impossible, since a rational parametrization would give nondiscrete values on a suitable rational line.
+
+For a cone, translation of affine vectors by a rational vertex direction already gives this contradiction unless the direction is invisible to both $X_0,X_1$. In that case eliminate the direction and repeat. The vertex is a rational linear space, given by vanishing directional derivatives. Nonconical quadrics with points are rational. Irreducible nonconical cubics of dimension at least two with a rational point are unirational by Koll\'ar [5]. A geometrically reducible irreducible cubic splits into conjugate hyperplanes, with rational points confined to their linear intersection. A plane cubic with infinitely many points has normalization of genus zero or one. In genus one, infinitely many rational points form a nondiscrete subgroup of the compact real elliptic curve after choosing an origin. Near a regular affine point the finite-fiber coordinate then takes accumulating values. Genus zero is rational and dimension zero is finite. \hfill$\square$
+
+\start{03  /  EXPLICIT FORMULA}{Turning zeta zeros into an additive filter}
+Let $\Lambda(m)=\log p$ for $m=p^j$, $j\ge1$, and zero otherwise, including $m\le0$. All logarithms are natural. Let $\rho=\beta+\ii\gamma$ run over the nontrivial zeros of $\zeta$ with multiplicity and both signs of $\gamma$. For a fixed smooth complex function $g$ supported on $[-c,c]$, define
+\[
+ K(t)=\frac{1}{2\pi}\int_\R g(u)e^{-\ii tu}\,du,\qquad
+ R_g(n)=g(0)-\sum_\rho n^{\rho-1}g(\gamma/n).
+\]
+The sum is finite because $g(\gamma/n)=0$ for $|\gamma|>cn$. Choosing $g(-u)=\overline{g(u)}$ makes $K$ and $R_g$ real.
+\boxtext{\lab{Lemma 2.} For a fixed profile $g$, as $n\to\infty$,
+\[
+ R_g(n)=\sum_{k\in\Z}\Lambda(n+k)K(k)+O_g(n^{-1/4}\log^5 n).
+\]
+Thus the filter is additive on the integer scale even though the phases of the zeros are logarithmic.}
+
+\lab{Proof.} Choose $\chi\in C_c^\infty((1/2,3/2))$ equal to one near $1$. Put $f(x)=K(x-n)\chi(x/n)$ and $T(s)=\int_0^\infty f(x)x^{s-1}\,dx$. The smoothed explicit formula [6] gives
+\[
+ \sum_m\Lambda(m) f(m)=
+ T(1)-\sum_\rho T(\rho)-\int_1^\infty\frac{f(x)}{x^3-x}\,dx
+\]
+for large $n$. The last integral is $O_g(n^{-3})$. Rapid decay of $K$ permits dropping the cutoff on the left and gives $T(1)=g(0)+O_{g,A}(n^{-A})$ for any fixed $A>0$.
+
+For $|\gamma|\le Cn$ with $C=2(c+1)$, put $x=n+t$. On the support of $\chi$, replacing $(1+t/n)^{\rho-1}$ by $e^{\ii\gamma t/n}$ costs $O_C((|t|+t^2)/n)$, by the logarithm's Taylor bound and $|e^{\ii v}-1|\le |v|$. Hence
+\[
+ T(\rho)=n^{\rho-1}g(\gamma/n)+O_g(n^{\beta-2}).
+\]
+The $O(n\log n)$ zeros with $\beta\le3/4$ in this range contribute total error $O_g(n^{-1/4}\log n)$. Ingham's density bound [7] counts $O_g(n^{3/5}\log^5 n)$ others, so their error is $O_g(n^{-2/5}\log^5 n)$.
+
+For $|\gamma|>Cn$, insert the integral defining $K$ and set $x=ny$. The phase is $\gamma\log y-nu(y-1)$ up to a constant. Its $y$-derivative has magnitude $\gg|\gamma|$ throughout the support. Repeated integration by parts gives $T(\rho)\ll_{g,A}n^\beta|\gamma|^{-A}$. The tail is smaller than any fixed inverse power by choosing $A$ large. \hfill$\square$
+
+\sub{Why the height scales with the input}
+A zero of ordinate $\gamma$ contributes a phase $\gamma\log x$, with local angular frequency $\gamma/n$ near $x=n$. Resolving individual integers therefore suggests ordinates of order $n$. The next two sections give a precise threshold within this class of fixed smooth profiles. They place no restriction on nonlinear methods or on methods with more side information.
+
+\start{04  /  RESOLUTION}{A sharp threshold for fixed residue classes}
+Fix $W\ge1$. Write $U$ for the reduced residues modulo $W$, $d=\ph(W)$ and $\delta=d/W$. For $W=1$, use $U=\{0\}$. Pick one fixed smooth profile $g_a$ supported on $[-c,c]$ for each $a\in U$. On $n\equiv a$, use $R(n)=R_{g_a}(n)$ from Lemma 2. Write $K_a$ for its kernel.
+\boxtext{\lab{Theorem 3.} The leading normalized mean-square error satisfies
+\[
+ \mathcal E=\lim_{X\to\infty}
+ \frac{\displaystyle\sum_{\substack{X<n\le2X\\(n,W)=1}}|R(n)-\Lambda(n)|^2}{X\log X}
+ \ \ge\ \left(1-\frac{c}{\pi\delta}\right)_+ .
+\]
+The lower bound is the infimum over these profiles. Zero error is attained for $c>\pi\delta$. At equality the infimum is zero but smooth profiles cannot attain it.}
+
+\sub{Step 1. The limiting error is a sum of squared samples}
+For each fixed $k$ and $a\in U$, summing $\Lambda(n+k)^2$ over $X<n\le2X$ with $n\equiv a\bmod W$ gives $(1/d+o(1))X\log X$ if $a+k$ is a unit, by the prime number theorem in progressions [8]. Otherwise only powers of primes dividing $W$ contribute, giving $o(X\log X)$. Distinct fixed shifts have cross term $O_{k,l}(X)$ by the upper-bound sieve for prime pairs [9]. Proper powers contribute $O_{k,l}(\sqrt X\log^3 X)$ at most.
+
+Expand the square using Lemma 2, first with finitely many shifts. For the tail, the normalized $\ell^2$ norm of a shifted $\Lambda$ is $O(1+|k|)$ uniformly for $X\ge 2$, by $\sum_{m\le Y}\Lambda(m)^2\ll Y\log(2Y)$. The triangle inequality and rapid decay justify passing to all shifts. Thus
+\[
+ \mathcal E=\frac1d\sum_{a\in U}\ 
+ \sum_{\substack{k\in\Z\\a+k\bmod W\in U}}
+ \left|K_a(k)-\mathbf1_{k=0}\right|^2. \tag{1}
+\]
+In particular $\mathcal E=1$ for the zero estimate. A small error in (1) measures accuracy for $\Lambda$ on this scale, not the classification error rate for primality.
+
+\sub{Step 2. Count independent spectral contributions}
+For $a,b\in U$ define $M_{ab}(s)=\sum_{j\in\Z}K_a(b-a+jW)e^{\ii js}$. By Parseval, (1) is the average of $\|M(s)-I_d\|_F^2/d$ over $-\pi\le s\le\pi$, where $\|\cdot\|_F$ is the Frobenius norm. Poisson summation, with $v_\ell=(s+2\pi\ell)/W$, gives
+\[
+              M_{ab}(s)=\frac1W\sum_{\ell:\,|v_\ell|\le c}
+                  g_a(v_\ell)e^{\ii av_\ell}e^{-\ii bv_\ell}. \tag{2}
+\]
+
+\start{05  /  INTERPOLATION}{How the residue classes save bandwidth}
+Each summand in (2) has rank at most one. Let $m(s)$ count the allowed $\ell$. Its average is $Wc/\pi$. Since $\|M-I_d\|_F^2$ is at least the nullity of $M$, averaging gives the lower bound of Theorem 3.
+
+To see sharpness, on each open interval of $s$ with a fixed list of indices, the rows $(e^{-\ii bv_\ell})_{b\in U}$ have rank $\min(d,m(s))$. The indices are consecutive, so this follows from the Vandermonde determinant at distinct $W$th roots. Choose each row of $M$ to be the best approximation to the corresponding identity row in that span. This costs exactly $(d-m(s))_+$ in squared Frobenius norm. The coefficients can be chosen bounded and piecewise smooth, since the row matrix changes only by unitary column phases on each interval.
+
+The frequency cells $v_\ell([-\pi,\pi))$ are disjoint. Thus these coefficients define $L^2$ profiles in (2), approximable in $L^2$ by smooth profiles supported in $[-c,c]$. Equation (2) is a bounded map for fixed $W,c$. Since $m(s)$ takes only the two integers bracketing $Wc/\pi$ almost everywhere, averaging gives exactly the stated infimum. At equality $c=\pi d/W$, a switching frequency places both end samples at $\pm c$, where smooth profiles vanish. Only $d-1$ terms can remain there. Continuity rules out $M\equiv I_d$.
+
+\sub{An explicit construction above the threshold}
+Choose $\eps=c-\pi d/W>0$. Let $B$ be an even Schwartz function with $B(0)=1$ and smooth Fourier transform supported in $[-\eps,\eps]$. Put
+\[
+ K_a(t)=B(t)\,\frac{\sin(\pi t/W)}{\pi t/W}
+ \prod_{\substack{b\in U\\ b\ne a}}
+ \frac{\sin(\pi(t+a-b)/W)}{\sin(\pi(a-b)/W)}. \tag{3}
+\]
+Its value at zero is one. For any nonzero integer $k$ with $a+k\bmod W\in U$, either the sinc term or the corresponding sine factor vanishes. There are $d$ factors of bandwidth $\pi/W$, so $g_a(u)=\int K_a(t)e^{\ii tu}\,dt$ is smooth and supported in $[-c,c]$. This proves attainment. \hfill$\square$
+
+\boxtext{\lab{Pointwise consequence.} For this construction and $(n,W)=1$, the only off-center contributions in Lemma 2 come from powers of primes dividing $W$. They are $O_{W,g}(1)$ by absolute summability. Thus $R(n)/\log n$ differs from $\Lambda(n)/\log n$ by $o(1)$ uniformly as $n\to\infty$ for fixed $W,g$. A cut at $3/4$ eventually separates primes from all composites, since proper powers score at most $1/2$ in the exact signal.}
+
+
+\sub{Worked example, $W=6$}
+The surviving residues are $1,5$. At $n\equiv1\bmod 6$, the sinc factor removes all nonzero steps $6j$. The additional sine factor removes steps $4+6j$ reaching residue $5$. No zeros of the kernel are needed at the other four classes, except for the bounded prime-power correction above. Hence a bandwidth just above $\pi/3$ suffices, compared with just above $\pi$ for the single profile at $W=1$.
+
+\start{06  /  STABILITY}{What a lower cutoff costs}
+At a cutoff only slightly above the threshold, the interpolation equations can be poorly conditioned. Define the normalized $d\times d$ Fourier submatrix
+\[
+      A_{jb}=W^{-1/2} e^{-2\pi\ii jb/W},\qquad
+      0\le j<d,\quad b\in U,\qquad
+      L_W=\frac1d\tr\big((A^*A)^{-1}\big).
+\]
+\lab{Proposition 4.} Write $c=\pi(d+\eta)/W$, $0<\eta<1$. Every smooth profile family with $\mathcal E=0$ has average energy bounded below by
+\[
+    \frac{1}{2\pi d}\sum_{a\in U}\int_\R |g_a(u)|^2\,du
+        \ \ge\ (1-\eta)L_W
+        \ \ge\ (1-\eta)\prod_{p\mid W}p^{1/(p-1)}.
+\]
+\lab{Proof.} On a fraction $1-\eta$ of the circle there are exactly $d$ active indices in (2). There $I=M=BA_s$, where $(A_s)_{\ell b}=W^{-1/2}e^{-\ii bv_\ell}$ and $B_{a\ell}=W^{-1/2}g_a(v_\ell)e^{\ii av_\ell}$. Up to column phases $A_s=A$, since the $\ell$ are consecutive. Thus $\|B\|_F^2=dL_W$. Integrating and changing variables $ds=W\,dv_\ell$ gives the first bound.
+
+For the second, use the arithmetic--geometric mean inequality on the inverse squared singular values. The squared Vandermonde determinant at primitive $W$th roots is the absolute cyclotomic discriminant. After the $W^{-1/2}$ normalization,
+\[
+            |\det A|^{-2/d}=\prod_{p\mid W}p^{1/(p-1)} .
+\]
+Indeed at a primitive root $\xi$, factor $\Phi_W(x)=\prod_{m\mid W}(x^{W/m}-1)^{\mu(m)}$ and isolate $m=1$ in $\Phi'_W(\xi)$. Multiplying absolute values over $\xi$ gives $W^d$ times $\prod_{m\mid W,m>1}\Phi_m(1)^{\mu(m)d/\ph(m)}$. Only prime $m$ contribute, since $\Phi_m(1)=1$ for squarefree composite $m$. \hfill$\square$
+
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$W$ & 1 & 2 & 6 & 30 & 210 & 2310\\
+\midrule
+$d/W$ & 1 & .500 & .333 & .267 & .229 & .208 \\
+$L_W$ & 1 & 2 & 4 & 9 & 48.33 & 4998.50 \\
+\bottomrule
+\end{tabular}
+\end{center}
+These numerical values come from singular values of the displayed matrix. The growth of $L_W$ concerns the inverse at critical width. It measures sensitivity to isotropic perturbations of those linear equations. It does not predict the error of a particular zeta sum. In particular the bound with $\eta<1$ need not apply to the wider tapers in the experiment.
+
+\start{06B  /  A UNIFORM BOUND}{Extra bandwidth and clusters of residues}
+Can a fixed percentage of extra bandwidth make reconstruction stable as the sieve grows? For the average energy of exact interpolators, the answer is negative. The reason is that a residue class can have many nearby surviving neighbors, even if the overall density is low.
+\boxtext{\lab{Proposition 5.} Put $G=(2\pi d)^{-1}\sum_{a\in U}\int |g_a(u)|^2\,du$. For every fixed $W,c$ and every smooth profile family with $\mathcal E=0$, an absolute constant $\kappa>0$ gives, simultaneously for all integers $k\ge 2$,
+\[
+ G\ \ge\ \frac{\pi}{c}
+       \left(\frac{\kappa\delta}{c^2\log^2(2k)}\right)^{k-1}.
+\]
+In particular, fixing any $A>\pi$ and setting $c=A\delta$, there is $b_A>0$ such that $G\ge\exp(\exp(b_A/\sqrt\delta))$ for sufficiently small $\delta$.}
+
+\lab{Proof.} Let $0=h_0<h_1<\cdots<h_{k-1}$ be the first $k$ primes greater than $k$, translated by their smallest member. Their diameter is at most $Ck\log(2k)$ by the prime number theorem. The pattern misses a residue at every prime. For $p\le k$ it misses the translate of zero, and for $p>k$ there are too few shifts to fill the residues.
+
+Let $\nu_p$ count the distinct shifts modulo $p$. The fraction of $a\in U$ with every $a+h_j$ also a unit is
+\[
+          \prod_{p\mid W}\frac{p-\nu_p}{p-1}
+                \ \ge\ e^{-C_1k}\delta^{k-1}.
+\]
+For $p\le2k$, each factor is at least $1/p$, with product at least $e^{-O(k)}$ by Chebyshev's bound. For $p>2k$, the log of each factor is at least $(k-1)\log(1-1/p)-O(k^2/p^2)$ by Taylor expansion. Summing the errors costs $O(k)$.
+
+For each such $a$, (1) forces $\Re K_a(0)=1$ and $\Re K_a(h_j)=0$ for $1\le j\le m=k-1$. Interpolate the real part at these $m$ zeros and evaluate the remainder at zero. Differentiation under the integral and Cauchy--Schwarz give, for $G_a=(2\pi)^{-1}\int|g_a|^2$,
+\[
+ 1\le \frac{\prod_{j=1}^m h_j}{m!}\sup_t|K_a^{(m)}(t)|
+   \le \big(C_2 c\log(2k)\big)^m\sqrt{cG_a/\pi}.
+\]
+Average the resulting lower bound over the indicated classes. Absorb the exponential loss into $\kappa$. For $c=A\delta$, take $k=\lfloor e^{b/\sqrt\delta}\rfloor$ with $b>0$ sufficiently small depending on $A$. The parenthesis in the proposition then exceeds two. Reduce $b$ slightly in the final exponent to conclude. \hfill$\square$
+
+This bounds Fourier weight energy for exact cancellation of the leading error. It does not lower-bound the cost of every primality test, or even that of approximate filters with a nonzero error allowance.
+
+\start{07  /  NUMERICAL CHECK}{A small test on 150 consecutive integers}
+For $101\le n\le250$ first reject $(n,W)>1$. All primes dividing the tested moduli lie below the interval. For the remaining candidates evaluate $R(n)/\log n$ from (3) with $\eps=0.20$ and classify scores above $0.75$ as prime. The taper $B$ is the characteristic function of the probability density proportional to $\exp[-1/(1-(u/\eps)^2)]$ on $|u|<\eps$, zero elsewhere.
+\begin{center}
+\includegraphics[width=\linewidth]{fig.pdf}
+\end{center}
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$W$ & Candidates & Positive zeros & Lowest prime & Highest composite & Misses\\
+\midrule
+1   & 150 & 518 & .951 & .495 & 0\\
+2   &  75 & 230 & .960 & .557 & 0\\
+6   &  50 & 145 & .907 & .542 & 0\\
+30  &  40 & 113 & .787 & .736 & 0\\
+210 &  35 &  96 & .660 & .589 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The zero count is a common budget through height $250c$ for each row. The actual sum at $n$ stops at $cn$. Negative ordinates enter by conjugation. At $W=210$ the rule misses 107 and 193. A change in taper can change the finite-sample results. The two mistakes illustrate the nonuniformity in $W$ of an asymptotic statement proved at fixed $W$.
+
+\sub{Reproduction}
+The companion script \texttt{prime\_sampling.py} embeds 520 positive ordinates computed with \texttt{mpmath.zetazero} at 20 decimal digits and rounded to binary64. It uses a discrete Fourier transform to expand the sine product in (3), then convolves the translated rectangular windows with the taper density. Doubling the integration grid from 50,000 to 100,000 intervals preserved the six-decimal extrema. A second calculation used 45-digit sine coefficients and 96-point Gaussian quadrature with the same zero list. The maximum score difference was below $9\times10^{-10}$. This checks the implementation, without certifying the zeros or the asymptotic bounds.
+
+\start{08  /  PRIME PAIRS}{What the reconstruction still leaves open}
+The two calculations meet at a finite sieve. To ask about twins, take $W$ to be the product of primes through $y\ge2$. Write $\delta=\ph(W)/W$ and let
+\[
+       L(n)=\frac{\mathbf1_{(n,W)=1}}{\delta},
+       \qquad E(n)=\Lambda(n)-L(n).
+\]
+The local contribution to the pair correlation, obtained by averaging $L(n)L(n+2)$ over a period, is
+\[
+      C_W=\frac1{\delta^2}\prod_{p\mid W}\left(1-\frac{\nu_p(\{0,2\})}{p}\right)
+         =2\prod_{2<p\le y}\left(1-\frac1{(p-1)^2}\right).
+\]
+For fixed $W$ the prime number theorem in progressions makes each mixed average of $\Lambda$ and $L$ tend to $C_W$. Expanding the product therefore gives
+\[
+ \frac1X\sum_{X<n\le2X}\Lambda(n)\Lambda(n+2)
+       = C_W+\frac1X\sum_{X<n\le2X} E(n)E(n+2)+o_W(1). \tag{4}
+\]
+This also holds with $E$ on the right computed using the spectral filters. On units, subtract the known contributions from powers of primes dividing $W$ as in Lemma 2. On nonunits, $\Lambda(n)$ comes only from those same primes. The remaining pointwise error is $O_{W,g}(n^{-1/4}\log^5 n)$, negligible in (4) even against an $O_W(\log n)$ factor.
+
+\boxtext{\lab{A precise target.} A sufficient condition for infinitely many twin primes is that, for some fixed $W$, the limsup of the residual average in (4) exceed $-C_W$. The full Hardy--Littlewood prediction is equivalent to
+\[
+ \lim_{y\to\infty}\limsup_{X\to\infty}
+ \left|\frac1X\sum_{X<n\le2X}E(n)E(n+2)\right|=0 .
+\]
+The limits must be taken in this order. Terms involving proper prime powers are $o(X)$ before normalization. The equivalence follows from (4), convergence of the product and dyadic summation.}
+\sub{Why this is difficult}
+The diagonal mean square of $\Lambda$ is of order $\log X$ per integer. Prime-pair correlations live at order one. The leading mean-square theorem deliberately discards that smaller scale. The pointwise formula preserves it, but to evaluate the resulting product requires cancellation between two zero sums with different phases. Neither the local theorem nor the rank calculation supplies it.
+
+Proposition 5 suggests a more specific intermediate question. If one permits a small nonzero leading error, can one control the weight energy uniformly while retaining accurate correlations on typical residue classes? The rare clusters used in that proof might then be discarded, but their contribution to (4) would have to be bounded independently.
+
+\start{09  /  CONTEXT AND SOURCES}{Where the new frameworks enter}
+\lab{Synthetic arithmetic cohomology.} The December 25 manuscript [10] reports recovery of zero divisors of completed irreducible Artin $L$-functions from certain $H^1$ lengths. The trivial representation over $\Q$ connects this to the nontrivial zeros used here. Determination from a sequence of lengths gives no automatic stable finite-data inversion or shifted correlation bound. The experiment computes ordinates directly.
+
+\lab{Arithmetic tensor geometry.} The December 14 comparison theorem [11] concerns finite-place measurements and archimedean costs for the same global tensor. Proposition 1 concerns independent local tuples, so an application would need a shared object. The cyclotomic matrix in Proposition 4 provides a concrete example of an archimedean cost controlled by prime divisors. Its determinant estimate uses the classical product calculation, with no dependence on the announced comparison theorem. The availability of manuscript proofs and formal checks varies [12].
+
+\sub{Sources and related reading}
+\begingroup\small\setlength{\parskip}{3.4pt}
+[1] M. Bhargava and A. Burungale, \link{https://arxiv.org/html/2611.16130v2}{A Diophantine definition of $\Z$ in $\Q$}, Corollary 1.2 and its proof (2026). For the integer construction see J. P. Jones et al., \link{https://math.umd.edu/~laskow/Pubs/713/Diorepofprimes.pdf}{Diophantine representation of the set of prime numbers} (1976), equation (3).
+
+[2] R. Cluckers and I. Halupczok, \link{https://www.numdam.org/item/10.5802/jep.63.pdf}{Integration of functions of motivic exponential class, uniform in all non-archimedean local fields of characteristic zero} (2018), Theorem 5.1.1 and proof of 5.1.2.
+
+[3] F. Loeser, \link{https://www.imj-prg.fr/wp-content/uploads/2020/prix/loeser2014.pdf}{Definability in non-archimedean geometry}, Theorem 2.5, on transfer of sentences.
+
+[4] B. Poonen, \link{https://math.mit.edu/~poonen/papers/ae.pdf}{Characterizing integers among rational numbers with a universal-existential formula}, Lemmas 2.1, 2.5 and Remark 2.6.
+
+[5] J. Koll\'ar, \link{https://arxiv.org/abs/math/0005146}{Unirationality of cubic hypersurfaces}, Theorem 2.
+
+[6] T. Tao, \link{https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/}{The Riemann zeta function and the prime number theorem}, Exercise 22(iii), and the zero-counting estimate in the same notes.
+
+[7] Ingham's zero-density bound, as stated in \link{https://arxiv.org/abs/2507.15184}{An explicit form of Ingham's zero density estimate}.
+
+[8] J.-H. Evertse, \link{https://pub.math.leidenuniv.nl/~evertsejh/ant16-7.pdf}{The prime number theorem for arithmetic progressions}, Chapter 7.
+
+[9] T. Tao, \link{https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/}{Some sieve theory}, Exercises 24 and 34. For the broader sampling context see C. Herley and P. W. Wong, \link{https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/sampling.pdf}{Minimum rate sampling and reconstruction of signals with arbitrary frequency support}.
+
+[10] OpenAI, \link{https://github.com/openai/math/tree/main/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026}{Synthetic arithmetic cohomology I. Construction and Riemann--Roch} (2026).
+
+[11] OpenAI, \link{https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/README.md}{Simultaneous adelic comparison and arithmetic tensor geometry} (2026), Theorem 1.3.
+
+[12] OpenAI, \link{https://github.com/openai/math}{Mathematics repository}, scope and verification statement.
+\endgroup
+
+\end{document}

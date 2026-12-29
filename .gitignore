@@ -1,0 +1,18 @@
+# Local session and development files
+/HANDOFF.md
+/.agents/
+/.codex/
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+/checks/
+/research/note-*/tmp/
+/source/rebuilt.pdf
+*.aux
+*.log
+*.out
+*.synctex.gz
+.DS_Store
+Thumbs.db

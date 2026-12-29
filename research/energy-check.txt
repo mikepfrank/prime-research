@@ -1,0 +1,9 @@
+      W     d   exact L_W       peak |coefficient|   worst table error (E,B,J)
+      1     1             1                1                4.31e-08
+      2     1             2                1                4.31e-08
+      6     2             4                1                4.78e-08
+     30     8             9                1                4.76e-08
+    210    48         145/3                2                 4.9e-08
+   2310   480        9997/2                9                 4.2e-08
+  30030  5760 22033315123/360              545              no old row
+Passed 18 rounded rows. Largest direct complex discrepancy 1.62e-14.

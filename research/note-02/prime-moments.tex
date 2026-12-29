@@ -1,0 +1,193 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,xcolor,booktabs,fancyhdr}
+\usepackage[margin=.94in,top=1.01in,bottom=1.05in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{teal}{HTML}{007475}
+\definecolor{wash}{HTML}{EAF5F3}
+\definecolor{rust}{HTML}{AA421C}
+\definecolor{muted}{HTML}{526977}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Recovering prime weights from zeta zeros},pdfauthor={ChatGPT}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\smallcap}[1]{{\sffamily\bfseries\footnotesize\color{teal}#1}}
+\newcommand{\sub}[1]{\par\medskip\textsf{\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#3}{#1}\smallcap{#2}\par\vspace{3pt}{\LARGE\sffamily\bfseries #3}\par\smallskip}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\M}{\widehat M}
+\newcommand{\Lam}{\widehat\Lambda}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\smallcap{PRIME SPECTRA\quad / \quad RESEARCH NOTE 02}}
+\fancyhead[R]{\smallcap{29 DECEMBER 2026}}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Working draft for review\quad / \quad ChatGPT}
+\fancyfoot[R]{\smallcap{\thepage\quad/ \quad 5}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\footrulewidth}{.35pt}
+\begin{document}\color{ink}
+\pdfbookmark[1]{Result and estimator}{result}
+\smallcap{01\quad / \quad NONLINEAR RECOVERY}
+\par\vspace{7pt}
+{\sffamily\bfseries\fontsize{28}{31}\selectfont Recovering prime weights\\from zeta zeros\par}
+\vspace{5pt}
+{\large A Toeplitz matrix of Gaussian moments can isolate the central prime power, even when one smoothed score merges several neighbors.\par}
+
+Let $\Lambda(n)=\log p$ if $n=p^j$ for a prime $p$ and integer $j\ge1$, and zero otherwise. We seek $\Lambda(n)$ using the integer $n$ and a finite list of nontrivial zeros $\rho$ of the Riemann zeta function. We use both signs of $\im\rho$, multiplicities and the actual real parts. All logs are natural.
+
+\boxtext{\textsf{\bfseries\color{teal}Proposed theorem.} For all sufficiently large $n$, the estimator below uses zeros through height $(2\pi+o(1))n/\log n$ and satisfies
+\[
+ 0\le\Lam(n)-\Lambda(n)\le e^{-h/3},\qquad h=n^{3/5}/(\log n)^{3/2}.
+\]
+Thus $\Lam(n)>\tfrac34\log n$ eventually separates primes from composites. No sieve mask is needed. A proper prime power contributes at most half its logarithm.}
+
+\sub{What to compute}
+Set $L=\log n$, $R=n^{3/5}$, $a=R/n$, $N=R/L$, $h=N/\sqrt L$ and
+\[
+ d=\lceil(2+1/\sqrt L)N\rceil,\qquad T=(\pi d+4h)/a,\qquad q=\lceil h\rceil.
+\]
+For $0\le l\le d$ form
+\begin{align*}
+ F_l(s)&=a\sqrt{\pi/h}\, n^s \exp\big((as+\ii\pi l)^2/(4h)\big),\\
+ \M_l&=F_l(1)-\sum_{|\im\rho|\le T} F_l(\rho)-\sum_{\nu=1}^q F_l(-2\nu).
+\end{align*}
+Use the real part at zero and $\M_{-l}=\overline{\M_l}$. With indices $0\le i,j\le d$ and $\one$ the vector of ones, the estimator uses a single linear solve.
+\[
+ B_{ij}=\M_{j-i}+e^{-h/2}\one_{i=j},\qquad
+ \Lam(n)=(\one^*B^{-1}\one)^{-1}. \tag{1}
+\]
+
+\sub{What the cutoff measures}
+Riemann--von Mangoldt gives $(1+o(1))n$ positive zero entries through $T$. A direct calculation still uses $O(nd)$ terms and may need high precision. This nonlinear estimator falls outside the fixed-profile linear bounds of the first note. It provides no new count of twin primes. The proof is a candidate for review, with no claim of priority.
+
+\pg{moments}{02\quad / \quad EXPLICIT FORMULA}{Getting the moments right}
+Put $v(x)=a^{-1}\log(x/n)$, $f_l(x)=e^{-hv(x)^2+\ii\pi l v(x)}$. Substituting $x=ne^{av}$ in $\int_0^\infty f_l(x)x^{s-1}\,dx$ gives $F_l(s)$ exactly. The quantities computed on page 1 approximate the arithmetic moments
+\[
+ M_l=\sum_{m\ge2}\Lambda(m) f_l(m).
+\]
+We will show, uniformly for $|l|\le d$ and sufficiently large $n$, that
+\[
+                   |\M_l-M_l|\le e^{-h}. \tag{2}
+\]
+The exponential accuracy matters because a subsequent matrix inversion can amplify small errors.
+
+\sub{Keep the endpoint away from one}
+Choose a fixed smooth $0\le\chi\le1$ vanishing on $x\le3/2$ and equal to one on $x\ge2$. If $F_l^\chi$ denotes the Mellin transform of $\chi f_l$, the smoothed explicit formula [1] gives
+\[
+ M_l=F_l^\chi(1)-\sum_\rho F_l^\chi(\rho)
+   -\int_{3/2}^\infty\frac{\chi(x)f_l(x)}{x^3-x}\,dx.
+\]
+One may first cut off at large $\log x$, then pass to the limit. For fixed $n,l$, the first two log-coordinate derivatives of the Gaussian with weight $x^\sigma$ are integrable at infinity uniformly for $0\le\sigma\le1$. Two integrations by parts give a summable majorant $O_{n,l}((1+|\im\rho|)^{-2})$.
+
+Expand $(x^3-x)^{-1}=\sum_{\nu\ge1}x^{-2\nu-1}$. Keep only $\nu\le q$. On $x\ge2$ the integrated tail is $O(2^{-2q})$, and on $[3/2,2]$ the Gaussian bounds it by $O(e^{-c hL^2/a^2})$. Extending a sum of full Gaussian transforms to all negative even integers would give a divergent series.
+
+\sub{Remove the cutoff in the remaining transforms}
+Set $z=\log x$ and $w=L-z$ on $z\le\log2$. For $-2q\le\sigma\le1$,
+\[
+  e^{-h w^2/a^2+\sigma z}\le 2e^{-h w^2/(2a^2)}.
+\]
+Here $q=O(h)$ and $w\ge L-\log2$. The first two derivatives of the integrand apart from $e^{\ii\gamma z}$ cost only a fixed polynomial in $n,1+w$. Integrating by parts twice for $|\gamma|\ge1$ gives $|F_l^\chi(\sigma+\ii\gamma)-F_l(\sigma+\ii\gamma)|\ll e^{-c hL^2/a^2}(1+|\gamma|)^{-2}$, for an absolute $c>0$. This controls the pole, the nontrivial zeros and the retained trivial zeros.
+
+\sub{Truncate the nontrivial zero sum}
+For $|\gamma|>T$ and $\rho=\beta+\ii\gamma$, $|a\gamma+\pi l|\ge4h+a(|\gamma|-T)$. Thus
+\[
+ |F_l(\rho)|\ll na h^{-1/2}\exp[-4h-2a(|\gamma|-T)].
+\]
+Summing costs at most a polynomial in $n$ times $e^{-4h}$ by the zero count [1]. Since $h/L\to\infty$ and $2\log 2>1$, these estimates give (2).
+
+\pg{witness}{03\quad / \quad PRIME POWERS IN A SHORT INTERVAL}{A polynomial used only in the proof}
+For $s$ real put $z_s=e^{\ii\pi s}$. Take the list $\mathcal P_n$ of $v(m)$ for $m\ne n$, $|v(m)|\le1$, $\Lambda(m)>0$. Each positive prime power is counted once. We need a polynomial which equals one at $z_0=1$ and vanishes on all these neighboring points.
+
+\sub{Count the roots}
+For every interval $I\subset[-1,1]$ we have
+\[
+ \#(\mathcal P_n\cap I)=N|I|+O(N/L). \tag{3}
+\]
+Indeed, in the original variable the interval has length $Y=R|I|(1+O(a))$. If $Y<R/L^3$, counting all integers suffices. Otherwise the left endpoint $x$ is comparable to $n$ and $R/L^3\le Y=O(n^{3/5})$. This lies in the range of Guth and Maynard [2, Corollary 1.3] with $\eps=1/60$, since $17/30+1/60<3/5$. Hence
+\[
+ \pi(x+Y)-\pi(x)=Y/\log x+O\big(Y\exp[-(\log x)^{1/4}]\big).
+\]
+Changing endpoints or removing the center costs $O(1)$. Proper prime powers even up to $2n$ number $O(\sqrt n L)=o(N/L)$, by summing over exponents. This proves (3).
+
+\sub{Control the size on the whole unit circle}
+The polynomial
+\[
+ P_0(z)=\prod_{s\in\mathcal P_n}\frac{z-z_s}{1-z_s}
+\]
+has degree at most $d$ eventually by (3). We claim
+\[
+ \log\sup_{|z|=1}|P_0(z)|\ll N\log L/L=o(h). \tag{4}
+\]
+For fixed $|z|=1$, put $g_z(s)=\log|z-z_s|$ and $g_z^*=\max(g_z,-4\log L)$. The integral of $g_z$ over a period is zero by the log-sine integral. Truncation changes this by $O(L^{-4})$ uniformly in $z$, by comparison with the log of distance to the nearest singularity. The sup norm and total variation of $g_z^*$ are $O(\log L)$. Integrating by parts against (3) yields
+\[
+ \left|\sum_{s\in\mathcal P_n} g_z^*(s)\right|\ll N\log L/L .
+\]
+For the numerator this gives an upper bound directly. In the denominator $z=1$, truncation affects only $|s|\ll L^{-4}$. Counting all integers gives at most $O(1+RL^{-4})$ such terms. Each $|s|\gg1/R$ because $m\ne n$. Removing the truncation here therefore costs $O((1+RL^{-4})L)=O(N/L)$. This proves (4). Parseval bounds the squared coefficient norm by $\exp(o(h))$ as well.
+
+\boxtext{\textsf{\bfseries\color{teal}Why there is no circular input.} Constructing $P_0$ would require the neighboring labels. We use its existence to bound a minimum. The matrix in (1) computes that minimum from the zeros, without constructing $P_0$.}
+
+\pg{minimum}{04\quad / \quad THE CHRISTOFFEL FUNCTION}{Why the minimum isolates the center}
+Let $G_{ij}=M_{j-i}$ and $p$ be the coefficients of $P(z)=\sum_{j=0}^d p_jz^j$. Then
+\[
+ p^*Gp=\sum_{m\ge2}\Lambda(m)e^{-h v(m)^2}|P(z_{v(m)})|^2.
+\]
+In particular $G$ is positive semidefinite. By (2), the matrix of moment errors has operator norm at most $(d+1)e^{-h}=o(e^{-h/2})$. Thus $B$ is positive definite and $B\succeq G$. Applying Cauchy--Schwarz in its inner product gives
+\[
+ \Lam(n)=\min_{\deg P\le d,\ P(1)=1}p^*Bp\ \ge\ \Lambda(n).
+\]
+Equality with the minimum follows by taking $p=B^{-1}\one/(\one^*B^{-1}\one)$. The lower bound uses only the central atom. This is the Christoffel variational principle [3]. Both the measure and the degree change here.
+
+\sub{Upper bound}
+Use the competitor $P_0$. It vanishes at every other contributing integer in the window. Outside,
+\[
+ \sum_{m\ge2,\ |v(m)|>1}\Lambda(m)e^{-h v(m)^2}\le e^{-h+O(L)}.
+\]
+The shell $j\le |v|<j+1$, $j\ge1$, contains at most $2ne^{a(j+1)}+2$ integers. Each carries weight at most $(L+a(j+1))e^{-h j^2}$. Summing proves the estimate. Now apply (4) and the coefficient norm bound to obtain
+\[
+ \Lam(n)-\Lambda(n)\le
+ e^{-h+O(L)+o(h)}+\big(e^{-h/2}+(d+1)e^{-h}\big)e^{o(h)}
+ \le e^{-h/3}
+\]
+for sufficiently large $n$. This proves the proposed theorem. \hfill$\square$
+
+\sub{Precision and the choice of window}
+An additional Hermitian perturbation of size $e^{-3h/4}$ per moment leaves the argument intact. Each $F_\ell$ and its first derivative in $s$ have at most polynomial size in $n$ near the supplied nontrivial zeros. With the correct list, absolute errors at most $e^{-h}$ in the zeros therefore suffice asymptotically. This gives a sufficient scale of $O(h)$ bits per zero, before accounting for the arithmetic of evaluating the formula and solving the system. It gives no lower bound on the required precision.
+
+Taking $R=n/L$ instead gives (3) using just the classical prime number theorem with error $O(n\exp[-c\sqrt L])$ at both endpoints [1]. The relative distortion $a=1/L$ still fits the discrepancy bound. This keeps the leading height but increases the matrix dimension. Alternatively, any fixed $R=n^\theta$ with $17/30<\theta<0.99$ works by [2]. The companion text gives a version based on an upper sieve with a larger height constant and a choice allowing logarithmic input precision.
+
+\pg{experiment}{05\quad / \quad FINITE CHECK}{Where the method still merges neighbors}
+We applied (1) to 251 through 500 using the parameters on page 1, with the original 101 through 250 as a second check. The positive ordinates are from the first note's 520-entry table, rounded to binary64. For this computation we assumed real parts $1/2$. The analytical argument uses no such assumption.
+
+\begin{center}
+\includegraphics[width=\linewidth]{tmp/pdfs/scores.pdf}
+\par\smallskip
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Range & Degree & Max.\ height & Positive zeros & Missed primes & False positives \\
+\midrule
+251--500 &13--17&770.58&468&0 of 42&8\\
+101--250 &9--13&448.84&234&0 of 28&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+The false positives in the fresh interval were 270, 282, 312, 348, 352, 360, 432 and 462. Six lie between twin primes. At 348 the estimated mass was 9.798 even though $\Lambda(348)=0$. The individual rule happened to identify all seven twin pairs contained in this interval without false pairs. No parity check was used. Neither outcome is an asymptotic estimate.
+
+\sub{Independent numerical checks}
+We formed the arithmetic moments directly and minimized by rectangular least squares. The maximum mass difference from the zero calculation was below $0.000220$ on 251--500. Evaluating the moments by recurrence at 45 decimal digits gave masses within $3\times10^{-12}$ of binary64 at ten selected inputs. Both calculations used the same rounded zeros. These checks point to finite resolution as the main source of the errors. They do not certify zero locations.
+
+\sub{References}
+\begingroup\small\setlength{\parskip}{3pt}
+[1] T. Tao, \href{https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/}{The Riemann zeta function and the prime number theorem} (2021). Exercises 17, 22(iii) and the discussion following the proof of the prime number theorem.
+
+[2] L. Guth and J. Maynard, \href{https://arxiv.org/abs/2405.20552}{New large value estimates for Dirichlet polynomials}, Corollary 1.3.
+
+[3] M. Korda, M. Putinar and I. Mezi\'c, \href{https://arxiv.org/abs/1710.06532}{Data-driven spectral analysis of the Koopman operator}, \S\S4.1--4.2.
+\endgroup
+\end{document}
