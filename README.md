@@ -19,6 +19,7 @@ This repository follows a question posed by Michael P. Frank. It began with poly
 | At what bandwidth does the limiting energy needed to reach the error floor become infinite? | [Proposed spectral exponents, proof map and numerical tests](research/spectral-tails.md) |
 | How big is the exact interpolation cost for a sieve using the first few primes? | [Exact arithmetic costs and growth law](research/primorial-energy.md), [integer calculations](research/critical-recurrence-check.txt) and [comparison with random matrices](research/random-extremes.md) |
 | Can a nonlinear rule recover prime weights from zeros without a sieve? | [Five-page note](research/note-02/prime-moments.pdf), [detailed argument and variants](research/note-02/zero-only.md) and [scores for 251–500](research/note-02/scores-251-500.csv) |
+| How would a critical-line hypothesis affect the nonlinear rule? | [Smaller matrix under finite RH](research/note-02/shorter-window.md) and [Gaussian traces in the point model of constantterm/gln](research/note-02/flow-trace.md) |
 
 The [initial continuation draft](research/next-results.md) is preserved as written, including its original working-draft label. The audits identify which statements were checked and specify the order of limits. The [website snapshot](site/) contains the original experiment only. Updating this research archive does not deploy the website.
 
