@@ -8,7 +8,9 @@ This repository follows a question posed by Michael P. Frank. It began with poly
 
 **[Download the second website edition](https://github.com/mikepfrank/prime-research/raw/main/releases/prime-spectra-netlify-v2.zip)** and open `index.html` after extraction. Inspect each recovered weight, vary the precision across 19 saved runs or return to the original interactive sieve. The package works offline. [Build and browser tests](web/README.md)
 
-**Latest calculation.** The [third note](research/note-03/README.md) recovers all 499 von Mangoldt weights from 2 through 500 using 79 positive zero ordinates, their conjugates and a verified count. It uses 740 fractional bits per ordinate and works in order, retaining each exact decision. The result requires high precision and considerable arithmetic. Two interval calculations agree, with a shared dependency on FLINT.
+**[Which zeros identify primes?](research/note-04/output/pdf/which-zeros.pdf)** The [fourth note](research/note-04/README.md) returns to the original rational equations. Why does choosing the shortest real solution eventually miss even genuine prime witnesses? How much can a periodic constraint help? The note constructs an analytic function whose real zeros are precisely the primes, connects its coefficients to zeta values, and relates the speed of convergence to the smallest rational witness.
+
+**A table from zeta zeros.** The [third note](research/note-03/README.md) recovers all 499 von Mangoldt weights from 2 through 500 using 79 positive zero ordinates, their conjugates and a verified count. It uses 740 fractional bits per ordinate and works in order, retaining each exact decision. The result requires high precision and considerable arithmetic. Two interval calculations agree, with a shared dependency on FLINT.
 
 **How many digits matter?** The [follow-up calculation](research/note-03/precision-threshold.md) narrows the cutoff to **715 fractional bits per ordinate** for this filter with independent input intervals. Even given all previous correct labels, at 714 bits the last estimate can cross four candidate weights. A [separate proposed theorem](research/note-03/amplification.md) concerns the size of a filter when the error model charges the continuous absolute Fourier tail. It gives matching leading coefficients using a comparison in the complex plane and prolate spheroidal functions.
 
@@ -19,6 +21,8 @@ This repository follows a question posed by Michael P. Frank. It began with poly
 | Question | Reading |
 | --- | --- |
 | Why can tests over every completion miss composites? | [Original paper, §§1–3](site/files/Prime-Detection-and-Spectral-Resolution.pdf) and [LaTeX](source/proof.tex) |
+| Can we select better real roots or use a periodic constraint? | [Rational points on real branches](research/note-04/real-branches.md), [one periodic argument](research/note-04/one-phase.md) and [counts through ten million](research/note-04/one-phase-check.txt) |
+| How does the size of a witness affect the analytic function? | [Minimum for the classical 14 equations](research/note-04/pell-height.md), [spectral construction and convergence](research/note-04/rational-spectrum.md) and [independent arithmetic checks](research/note-04/independent-check.txt) |
 | What can a fixed smooth linear filter reconstruct? | [Original paper, §§4–8](site/files/Prime-Detection-and-Spectral-Resolution.pdf) and [interactive example](https://prime-spectra.netlify.app/#experiment) |
 | What changes if the sieve grows with the input? | [First audit](research/audit-01.md), [false-positive analysis](research/audit-01-extension.md) and [adaptive variant](research/note-02/moving-window.md) |
 | How much energy does spectral interpolation require? | [Second audit](research/audit-02.md), [limiting law](research/spectral-limit.md), [critical width](research/critical-energy.md) and [other widths](research/off-critical-energy.md) |
@@ -59,12 +63,16 @@ python -B site/files/prime_sampling.py --details
 python -B scripts/check_energy.py
 python -B scripts/check_christoffel.py
 python -B scripts/verify_christoffel.py
+python -B scripts/check_witness_heights.py
+python -B scripts/check_rational_spectrum.py
+python -B scripts/check_one_phase.py
 python -m pip install --only-binary=:all: python-flint==0.9.0
+python -B scripts/audit_witness_spectrum.py
 python -B scripts/recover_table.py --ordinates research/note-03/ordinates-740.txt
 python -B scripts/audit_table.py
 python -B scripts/cell_threshold.py
 ```
 
-The [earlier calculation guide](research/note-02/README.md) and [table verification guide](research/note-03/README.md) give expected outputs and rebuild instructions. The original site works by opening `site/index.html` locally. With Node.js 18 or later, `node scripts/smoke.js site` checks the bundled assets and simulated page controls.
+The [earlier calculation guide](research/note-02/README.md), [table verification guide](research/note-03/README.md) and [rational witness guide](research/note-04/README.md) give expected outputs and rebuild instructions. The original site works by opening `site/index.html` locally. With Node.js 18 or later, `node scripts/smoke.js site` checks the bundled assets and simulated page controls.
 
 The bundled fonts have their own licenses in [site/assets](site/assets/) and [source/fonts](source/fonts/).

@@ -1,0 +1,15 @@
+Last of 48 Pell approximants: 1180872205318713601/835002744095575440
+Exact absolute residual |y^2-2| = 1/697229582647141045327149384731193600
+Square-family finite height tests: 288
+Zeta-only calculation (no prime table), s = 2 through 256
+P(2)       = 0.452247420041065498506543364832247934173231343239892421736418 (truncated)
+A_0(1/2)   = 0.928048003082660887049230230801568338964750984638313959173559 (truncated)
+Omitted P(2) contribution above 500:      0.000273228443177078
+Omitted 1-A_0(1/2) contribution above 500: 0.000027712857216155
+Finite Mellin transform at 3/2: 0.838412203713, direct: 0.838412203713
+Square-family half-integer errors, normalized by J^3
+ A     J=32       J=128      J=512      J=2048     predicted limit
+ 2  0.10994986 0.11191274 0.11238413 0.11250075    0.11253954
+ 3  0.05314910 0.05305803 0.05305205 0.05305166    0.05305165
+ 6  0.03754002 0.03751486 0.03751328 0.03751317    0.03751318
+Analytic upper bound for omitted tail after scaling: 6.44e-08 (rounded)
