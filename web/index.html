@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prime spectra · A prime table from 79 zeta zeros</title>
+<meta name="description" content="Explore 499 von Mangoldt weights recovered from the first 79 zeta zeros above the real axis. Inspect the error intervals, vary the precision and reproduce the calculation.">
+<meta name="theme-color" content="#f9f8f2">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/edition.css">
+<script defer src="assets/table-data.js"></script>
+<script defer src="assets/edition.js"></script>
+</head>
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header class="frame mast">
+  <a class="brand" href="#top"><img src="assets/mark.svg" width="35" height="35" alt="">Prime spectra</a>
+  <nav aria-label="Main">
+    <a href="#table">Table</a><a href="#precision">Precision</a>
+    <a class="more" href="#note">Earlier work</a><a href="#files">Files</a>
+    <a class="repo" href="https://github.com/mikepfrank/prime-research">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<section class="frame lead" aria-labelledby="title">
+  <div class="intro">
+    <p class="overline"><span class="rule"></span> Research note 03 <span class="slash">/</span> 29 Dec 2026</p>
+    <h1 id="title">A prime table<br>from <em>79 zeta zeros</em></h1>
+    <p class="standfirst">Can a short list of zeros of the Riemann zeta function tell us which numbers are prime? With enough digits, the first 79 zeros above the real axis and their conjugates let us recover all 95 primes and 19 higher prime powers through 500.</p>
+    <div class="actions">
+      <a class="cta" href="#table"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 2h16v16H2zM2 7h16M2 12.5h16M7 2v16m5.5-16v16" stroke="currentColor" stroke-width="1.45" fill="none"/></svg>Explore the table</a>
+      <a class="text-link" href="files/prime-table.pdf">Read the paper <span>PDF</span></a>
+    </div>
+  </div>
+  <figure class="dial dynamic">
+    <svg id="wheel" viewBox="-251 -251 502 502" role="img" aria-label="Ten rings of 50 positions. The 95 primes are teal, the 19 higher prime powers are orange, and the other 385 composites are pale. The first position is empty."></svg>
+    <figcaption>
+      <div class="key"><span><i class="prime"></i>Prime</span><span><i class="power"></i>Higher power</span><span><i class="other"></i>Other</span></div>
+      <p>Each ring covers 50 integers, clockwise from the top.<br>Select a mark to see its interval.</p>
+    </figcaption>
+  </figure>
+  <noscript><p>Open the <a href="files/prime-table.pdf">research note</a> or download <a href="files/recovered.csv">all 499 rows</a>. The interactive figures require JavaScript.</p></noscript>
+</section>
+
+<section class="table-bg" id="table" aria-labelledby="table-title">
+  <div class="frame section">
+    <div class="section-head">
+      <div><p class="overline"><span class="rule"></span>Recovered weights</p>
+        <h2 id="table-title">One integer at a time</h2>
+      </div>
+      <p>Each prime has a weight equal to its natural logarithm. A higher prime power takes the weight of its prime base. All other composites have weight zero. Starting at 2, we use the earlier results to narrow each new weight to a single possibility.</p>
+    </div>
+    <div class="dynamic explorer">
+      <div class="grid-side">
+        <div class="pages" role="group" aria-label="Range of integers" id="pages"></div>
+        <div class="compact"><span id="picked"></span><a href="#proof">View interval ↓</a></div>
+        <div id="numbers" role="grid" aria-label="Recovered integers. Use the arrow keys to explore." aria-colcount="10" aria-rowcount="10"></div>
+        <div class="key table-key"><span><i class="prime"></i>Prime</span><span><i class="power"></i>Higher power</span><span><i class="other"></i>Other composite</span></div>
+      </div>
+      <article class="proof" id="proof" aria-label="Selected weight">
+        <div class="pick">
+          <form id="finder"><label for="jump">Integer</label><input id="jump" type="number" min="2" max="500" step="1" value="348" required><button type="submit">Go</button></form>
+          <div class="step">
+            <button id="back" aria-label="Previous integer"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m12.5 4-6 6 6 6"/></svg></button>
+            <button id="forward" aria-label="Next integer"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m7.5 4 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div id="result" aria-live="polite" aria-atomic="true">
+          <h3 id="selected"></h3>
+          <p class="weight" id="weight"></p>
+          <dl class="bounds">
+            <div><dt>Enclosing interval</dt><dd id="enclosure"></dd></div>
+            <div><dt>Nearest alternative</dt><dd id="rival"></dd></div>
+          </dl>
+          <p id="explain"></p>
+        </div>
+        <div class="examples"><span>Try</span><button data-jump="256">256</button><button data-jump="348">348</button><button data-jump="499">499</button></div>
+      </article>
+    </div>
+    <p class="small note">These are saved results using 740 fractional bits per ordinate. Interval endpoints are rounded outwards. <a href="files/recovered.csv" download>Download all 499 rows</a></p>
+    <details>
+      <summary>How does one interval determine a prime?</summary>
+      <div class="reading">
+        <p>The von Mangoldt weight Λ(<i>n</i>) equals log <i>p</i> when <i>n</i> is a power of a prime <i>p</i>. All other integers above 1 have weight zero. For example, the weight of 7 is log 7, the weight of 49 is also log 7, and the weight of 77 is zero.</p>
+        <p>The possible answers for <i>n</i> are 0 and log(<i>n</i>)/<i>j</i>, with <i>j</i> from 1 through the integer part of log<sub>2</sub>(<i>n</i>). Only <i>j</i> = 1 means prime. The calculation checks all these options without testing divisibility. It stores the exact exponent for future steps.</p>
+        <p>An explicit formula connects the weights to the zeros. A separate verifier checked 79 sign changes and the total number of zeros up to height 200. The error bound permits zeros off the critical line above that height. <a href="files/prime-table.pdf#page=3">Read the bound on page 3</a>.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="frame section" id="precision" aria-labelledby="precision-title">
+  <p class="overline"><span class="rule"></span>Precision experiment</p>
+  <h2 id="precision-title">How far do the digits take us?</h2>
+  <p class="max">Keep the same 79 zeros and vary the number of binary digits after the point in each ordinate, the imaginary part of a zero. The calculation stops as soon as more than one answer fits.</p>
+  <div class="dynamic precision-layout">
+    <div class="knob">
+      <div class="counter" aria-live="polite" aria-atomic="true">
+        <span class="label">Last integer reached</span>
+        <strong id="last">119</strong><span class="count-end">/ 500</span>
+        <p id="stop"></p>
+      </div>
+      <label for="bits">Fractional bits <output id="bit-value" for="bits">512</output></label>
+      <input id="bits" type="range" min="0" max="18" step="1" value="10">
+      <div class="scale" aria-hidden="true"><span>32</span><span>800</span></div>
+    </div>
+    <figure class="chart-wrap">
+      <svg id="precision-chart" role="img" aria-label="Last unambiguous integer against the fractional bits of each zero ordinate. Use the slider or select a point on the chart."></svg>
+      <figcaption>Each dot shows the last integer reached in a separate run at 832 working bits.</figcaption>
+    </figure>
+  </div>
+  <p class="small">Of 19 settings tested, 720 bits was the first to reach 500. The minimum precision is unknown. <a href="files/precision.csv" download>Download the precision runs</a></p>
+</section>
+
+<section class="story" id="note" aria-labelledby="earlier">
+  <div class="frame section">
+    <p class="overline"><span class="rule"></span>Earlier work</p>
+    <h2 id="earlier">Why 348 is a useful test</h2>
+    <div class="story-grid">
+      <div>
+        <p>Two primes, 347 and 349, surround the composite 348. Our earlier Gaussian method assigned the middle number a score of 1.6742, well above its decision threshold of 0.75. It found all 42 primes from 251 through 500 and accepted eight composites.</p>
+        <p>The new calculation has already accounted for 347 when it reaches 348. The weight at 349 lies at the edge of the window, where the filter vanishes. Only zero fits the interval for 348.</p>
+        <a href="#table" id="inspect348">Inspect 348 in the table</a>
+      </div>
+      <figure class="dynamic near">
+        <svg id="gaussian" viewBox="0 0 460 238" role="img" aria-label="Gaussian scores from 343 through 353, with 348 a false positive between primes 347 and 349."></svg>
+        <figcaption>Earlier Gaussian scores, normalized by log <i>n</i>. The dashed line marks the original threshold.</figcaption>
+      </figure>
+    </div>
+    <div class="history" id="experiment">
+      <h3>Where the question began</h3>
+      <div><p>Polynomial equations with rational witnesses can describe the primes. What survives if we solve them separately over the reals and every <i>p</i>-adic field? The first note explores why composites can pass and how a sieve changes the resolution needed from zeta zeros.</p>
+      <a href="original.html#experiment">Run the original sieve experiment</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="frame section" id="files" aria-labelledby="files-title">
+  <p class="overline"><span class="rule"></span>Research archive</p>
+  <h2 id="files-title">Read and reproduce</h2>
+  <div class="downloads">
+    <a href="files/prime-table.pdf"><span>Note 03</span><b>A prime table from 79 zeta zeros</b><small>6 pages · PDF</small></a>
+    <a href="files/prime-moments.pdf"><span>Note 02</span><b>Recovering prime weights from zeta zeros</b><small>5 pages · PDF</small></a>
+    <a href="files/Prime-Detection-and-Spectral-Resolution.pdf"><span>Note 01</span><b>Prime detection and spectral resolution</b><small>11 pages · PDF</small></a>
+    <a href="files/verify-prime-table.zip" download><span>Code &amp; data</span><b>Reproduce the 79-zero calculation</b><small>Python · ZIP</small></a>
+  </div>
+  <details>
+    <summary>Run the decoder and the separate verifier</summary>
+    <div class="reading"><p>Unzip the code and data package. From that folder, with Python 3.12 in a virtual environment, run the following commands.</p>
+    <pre><code>python -m pip install --only-binary=:all: python-flint==0.9.0
+python -B scripts/recover_table.py --ordinates research/note-03/ordinates-740.txt
+python -B scripts/audit_table.py
+python -B scripts/table_precision.py</code></pre>
+    <p>The first script decodes the entire table before comparing it with a reference sieve. The second verifies the zeros and the table with a different calculation. Both use FLINT for interval arithmetic. The last command repeats the precision experiment.</p>
+    <p><a href="files/ordinates-740.txt" download>79 high-precision input cells</a> · <a href="files/verification.txt">Saved terminal output</a> · <a href="files/recovered.csv" download>Recovered table</a></p>
+    </div>
+  </details>
+  <details>
+    <summary>Earlier experiments and downloads</summary>
+    <div class="reading">
+      <p><a href="original.html">Original website</a> · <a href="files/prime_sampling.py" download>Linear filter code</a> · <a href="files/scores.csv" download>Linear scores</a> · <a href="files/scores-251-500.csv" download>Gaussian scores</a></p>
+      <p>The original experiments use 520 rounded ordinates. Their sample thresholds have no guarantee on a fresh interval. The new calculation uses more precision and depends on all earlier decisions.</p>
+    </div>
+  </details>
+  <div class="status"><h3>Research status</h3>
+    <p>This is exploratory work initiated by Michael P. Frank and developed with ChatGPT and Codex. The finite calculation is computer-assisted and much more expensive than a sieve. Its error bound allows zeros off the critical line above height 200. The general height bound and conditional geometric interpretation await independent review. The point model has not been implemented here. The project makes no claim to settle the Riemann hypothesis or the twin prime conjecture. <a href="https://github.com/mikepfrank/prime-research">Browse the research on GitHub</a>.</p>
+  </div>
+</section>
+</main>
+<footer class="frame"><a class="brand" href="#top"><img src="assets/mark.svg" width="27" height="27" alt="">Prime spectra</a><a href="#top">Back to top</a></footer>
+</body></html>

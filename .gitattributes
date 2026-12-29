@@ -7,3 +7,4 @@ research/*.txt -text
 *.pdf binary
 *.ttf binary
 *.png binary
+*.zip binary

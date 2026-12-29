@@ -6,6 +6,8 @@ This repository follows a question posed by Michael P. Frank. It began with poly
 
 [Explore the original experiment](https://prime-spectra.netlify.app/) · [First paper](site/files/Prime-Detection-and-Spectral-Resolution.pdf) · [Second note](research/note-02/prime-moments.pdf) · [A prime table from 79 zeta zeros](research/note-03/prime-table.pdf)
 
+**[Download the second website edition](https://github.com/mikepfrank/prime-research/raw/main/releases/prime-spectra-netlify-v2.zip)** and open `index.html` after extraction. Inspect each recovered weight, vary the precision across 19 saved runs or return to the original interactive sieve. The package works offline. [Build and browser tests](web/README.md)
+
 **Latest calculation.** The [third note](research/note-03/README.md) recovers all 499 von Mangoldt weights from 2 through 500 using 79 positive zero ordinates, their conjugates and a verified count. It uses 740 fractional bits per ordinate and works in order, retaining each exact decision. The result requires high precision and considerable arithmetic. Two interval calculations agree, with a shared dependency on FLINT.
 
 **Research status.** These are exploratory manuscripts and experiments developed with ChatGPT and Codex. The new arguments are candidate proofs for independent scrutiny. No peer review or priority is claimed. In particular, detecting a given pair of primes would not prove there are infinitely many such pairs. None of these results establishes the Riemann hypothesis.
@@ -25,7 +27,7 @@ This repository follows a question posed by Michael P. Frank. It began with poly
 | What changes if each step can reuse earlier recovered weights? | [Finite proof and error budget](research/note-03/sequential.md), [proposed asymptotic height and its limits](research/note-03/height.md) and [precision sweep](research/note-03/precision.csv) |
 | Could point heights replace a zero list? | [Conditional trace calculation and an obstruction to using finitely many noisy samples](research/note-03/point-heights.md) |
 
-The [initial continuation draft](research/next-results.md) is preserved as written, including its original working-draft label. The audits identify which statements were checked and specify the order of limits. The [website snapshot](site/) contains the original experiment only. Updating this research archive does not deploy the website.
+The [initial continuation draft](research/next-results.md) is preserved as written, including its original working-draft label. The audits identify which statements were checked and specify the order of limits. The [website snapshot](site/) preserves the first edition. The [new source](web/) reuses its assets. Updating this research archive does not deploy the website.
 
 ## Why the bandwidth and the error tolerance both matter
 

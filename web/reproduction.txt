@@ -1,0 +1,36 @@
+Prime spectra
+A prime table from 79 zeta zeros
+
+This bundle contains the finite calculation and two checks. All paths are
+relative to the directory containing this file. Use Python 3.12 in a virtual
+environment. Install the binary FLINT package once.
+
+python -m pip install --only-binary=:all: python-flint==0.9.0
+
+Reproduce the table using the supplied high-precision zero enclosures.
+
+python -B scripts/recover_table.py --ordinates research/note-03/ordinates-740.txt --csv my-table.csv
+
+The label j is 0 for zero weight, 1 for a prime and greater than 1 for a
+proper prime power. A separate sieve runs only after all 499 labels have
+been decoded. The archived table is research/note-03/recovered.csv.
+
+Check the published cells, zero count, uniform error budget and archived
+labels with a second calculation using different formulas.
+
+python -B scripts/audit_table.py
+
+The audit obtains only starting guesses from the Python file under site/.
+It reads the numeric literal and does not run that program. The two checks
+both use FLINT for interval arithmetic and special functions.
+
+Repeat all 19 settings of the precision experiment.
+
+python -B scripts/table_precision.py --csv my-precision.csv
+
+The display in the website uses the archived results. Some last digits may
+vary with software versions. See research/note-03/verification.txt for the
+expected output. This work is exploratory and has not been peer reviewed.
+
+The complete proof notes and development history are at
+https://github.com/mikepfrank/prime-research/tree/main/research/note-03
