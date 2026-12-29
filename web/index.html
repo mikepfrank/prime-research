@@ -109,7 +109,15 @@
       <figcaption>Each dot shows the last integer reached in a separate run at 832 working bits.</figcaption>
     </figure>
   </div>
-  <p class="small">Of 19 settings tested, 720 bits was the first to reach 500. The minimum precision is unknown. <a href="files/precision.csv" download>Download the precision runs</a></p>
+  <p class="small">In these 19 runs, 720 bits was the first setting to reach 500. A closer check found the cutoff for this rule at <strong>715 bits</strong>. <a href="files/precision.csv" download>Download the original runs</a></p>
+  <details>
+    <summary>What changes between 714 and 715 bits?</summary>
+    <div class="reading">
+      <p>Each recorded ordinate specifies a tiny interval. Allow each input to vary independently inside its interval. At 715 fractional bits, every step has just one possible weight. At 714 bits, the interval for 498 still contains both zero and log(498) / 8, even after a tighter calculation. The ordinary program stops one step earlier because its arithmetic slightly widens the intervals.</p>
+      <p>Even if we give the program all earlier answers, the last step at 500 remains ambiguous. Two choices of inputs with the same 714-bit prefixes give estimates near −0.3931 and 1.0490. Between them lie four possible weights, before we even add an allowance for omitted zeros.</p>
+      <p>The cutoff applies to this filter and decision rule. It treats the input errors independently and makes no use of divisibility tests. <a href="files/cell-threshold.txt">See the numerical checks</a> or <a href="https://github.com/mikepfrank/prime-research/blob/main/research/note-03/precision-threshold.md">read the argument</a>.</p>
+    </div>
+  </details>
 </section>
 
 <section class="story" id="note" aria-labelledby="earlier">
@@ -150,8 +158,9 @@
     <pre><code>python -m pip install --only-binary=:all: python-flint==0.9.0
 python -B scripts/recover_table.py --ordinates research/note-03/ordinates-740.txt
 python -B scripts/audit_table.py
-python -B scripts/table_precision.py</code></pre>
-    <p>The first script decodes the entire table before comparing it with a reference sieve. The second verifies the zeros and the table with a different calculation. Both use FLINT for interval arithmetic. The last command repeats the precision experiment.</p>
+python -B scripts/table_precision.py
+python -B scripts/cell_threshold.py</code></pre>
+    <p>The first script decodes the entire table before comparing it with a reference sieve. The second verifies the zeros and the table with a different calculation. Both use FLINT for interval arithmetic. The last two commands repeat the original experiment and check the 715-bit cutoff.</p>
     <p><a href="files/ordinates-740.txt" download>79 high-precision input cells</a> · <a href="files/verification.txt">Saved terminal output</a> · <a href="files/recovered.csv" download>Recovered table</a></p>
     </div>
   </details>

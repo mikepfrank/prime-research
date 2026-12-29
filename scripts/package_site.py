@@ -24,7 +24,7 @@ ORIGINAL = [
     "files/Prime-Detection-and-Spectral-Resolution.pdf", "files/prime_sampling.py",
     "files/scores.csv", "index.html"
 ]
-DATA = ["recovered.csv","precision.csv","verification.txt","ordinates-740.txt"]
+DATA = ["recovered.csv","precision.csv","verification.txt","ordinates-740.txt","cell-threshold.txt"]
 
 
 def require(test, explanation):
@@ -120,6 +120,7 @@ def check_links(files):
 def build():
     # Use explicit allowlists for both archives. No project metadata is copied.
     reproduce = ["scripts/recover_table.py","scripts/audit_table.py","scripts/table_precision.py",
+                 "scripts/cell_threshold.py",
                  "site/files/prime_sampling.py",*["research/note-03/"+name for name in DATA]]
     bundle = {name:(ROOT/name).read_bytes() for name in reproduce}
     bundle["README.txt"] = (WEB/"reproduction.txt").read_bytes()

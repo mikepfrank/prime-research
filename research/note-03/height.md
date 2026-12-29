@@ -2,6 +2,8 @@
 
 Candidate proof, 29 December 2026. This refines [the finite calculation](sequential.md). The added convolutions are used only for the asymptotic result.
 
+The [companion on amplification](amplification.md) gives a shorter proof of the lower bound in §6, including a finite constant. It also studies the best possible peak magnitude at a prescribed height.
+
 ## 1. Claim and scope
 
 For each fixed $C>1/2$, a complete list of the actual nontrivial zeta zeros through height

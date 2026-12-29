@@ -1,0 +1,25 @@
+python-flint 0.9.0, arithmetic at 960 bits
+n=500, M/(2*pi*abs(k(L))) <= 5e-6 implies peak/target > 2^189
+Actual Bessel log2 peak/target at n=500: [712.815590023 +/- 2.91e-10]
+p | last unique | first ambiguous | one rival exponent
+704 |         459 |             460 | 8
+705 |         463 |             464 | 8
+706 |         471 |             472 | 8
+707 |         471 |             472 | 8
+708 |         479 |             480 | 8
+709 |         479 |             480 | 8
+710 |         489 |             490 | 8
+711 |         489 |             490 | 8
+712 |         489 |             490 | 8
+713 |         496 |             497 | 8
+714 |         497 |             498 | 8
+715 |         500 |               - | -
+First full success with independent dyadic cells: p=715
+p=714, n=498, first ambiguity with j=8, outer interval -0.316049370432 0.818032113603
+p=715, smallest certified exclusion margin [0.0989796789461 +/- 1.98e-14] at n=256, rival j=7
+log2(sum absolute ordinate derivatives) at n=500: [714.528180386 +/- 2.47e-10]
+n=500 with the first 498 labels given, p=714, no remainder added
+Two exact input corners give [-0.39309600396667 +/- 3.40e-15] and [1.0490131687216 +/- 3.79e-14]
+The center alone crosses 0 and log(500)/j for j=6,7,8.
+Ordinary decoder at 832 working bits, p=715: 499 labels correct, all steps unique
+Ordinary decoder at 832 working bits, p=714: 495 labels correct, first ambiguous at 497

@@ -106,7 +106,7 @@ h2{font-size:clamp(2.2rem,3.45vw,3.02rem);margin:16px 0 18px}
 .examples button{color:var(--deep);text-decoration:underline;text-underline-offset:4px;padding:4px}
 .examples button[aria-pressed=true]{text-decoration:none;color:var(--ink);font-weight:700}
 details{color:var(--body);max-width:920px;border-top:1px solid var(--line)}
-.table-bg details{margin-top:19px}
+.table-bg details,#precision details{margin-top:19px}
 summary{font-size:1rem;color:var(--deep);padding:17px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px}
 summary::-webkit-details-marker{display:none}
 summary:after{content:"+";font:1.5rem/1 var(--mono)}
@@ -124,7 +124,8 @@ details[open] summary:after{content:"−"}
 .knob label,.scale{display:flex;align-items:baseline;justify-content:space-between;font-size:.92rem}
 .knob label{margin-top:22px}
 .knob output{font:1.25rem var(--mono);font-weight:700}
-input[type=range]{width:100%;height:32px;accent-color:var(--teal);padding:0;display:block}
+input[type=range]{width:100%;height:32px;accent-color:var(--teal);padding:0;display:block;margin-block:6px}
+input[type=range]:focus-visible,#numbers button:focus-visible{outline-offset:0}
 .scale{font: .86rem var(--mono);color:var(--hint)}
 .chart-wrap svg{height:330px;cursor:crosshair;touch-action:pan-y}
 .chart-wrap figcaption{text-align:center;margin-top:6px}

@@ -38,7 +38,7 @@ def local_site(folder):
 def unpack(folder):
     with ZipFile(ZIP) as source:
         assert source.testzip() is None
-        assert len(source.namelist()) == len(set(source.namelist())) == 26
+        assert len(source.namelist()) == len(set(source.namelist())) == 27
         for name in source.namelist():
             path = PurePosixPath(name)
             assert not path.is_absolute() and ".." not in path.parts and "\\" not in name
@@ -148,6 +148,7 @@ def controls(page, mobile=False):
     for summary in loc("details summary").all():
         summary.click()
         assert summary.evaluate("s => s.parentElement.open")
+    assert "715 fractional bits" in loc("#precision .reading").inner_text()
 
 
 def sizes(page, folder):

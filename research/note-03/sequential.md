@@ -2,6 +2,8 @@
 
 Candidate proof and finite certificate, 29 December 2026. [Overview and reproduction instructions](README.md) · [Asymptotic refinement](height.md) · [Geometric interpretation](point-heights.md)
 
+The [precision follow-up](precision-threshold.md) checks the exact cutoff for this decision rule with independent input cells. This note describes the original 740-bit run.
+
 **Result to check.** With the 79 positive zeta zeros through height 200, enclosed at high precision, one can recover the von Mangoldt weights at all 499 integers from 2 through 500. The calculation uses ball arithmetic and an analytic bound for every omitted zero. In particular it allows zeros off the critical line above 200. A separate verifier checks the entire table using a more conservative bound.
 
 This is a different question from recovering an isolated value by the [earlier nonlinear rule](../note-02/zero-only.md). Here the computation starts at 2. Each step uses every previously recovered nonzero weight in the window. The large cancellations require considerable precision. No speed or storage advantage over sieving is claimed.

@@ -10,6 +10,8 @@ This repository follows a question posed by Michael P. Frank. It began with poly
 
 **Latest calculation.** The [third note](research/note-03/README.md) recovers all 499 von Mangoldt weights from 2 through 500 using 79 positive zero ordinates, their conjugates and a verified count. It uses 740 fractional bits per ordinate and works in order, retaining each exact decision. The result requires high precision and considerable arithmetic. Two interval calculations agree, with a shared dependency on FLINT.
 
+**How many digits matter?** The [follow-up calculation](research/note-03/precision-threshold.md) narrows the cutoff to **715 fractional bits per ordinate** for this filter with independent input intervals. Even given all previous correct labels, at 714 bits the last estimate can cross four candidate weights. A [separate proposed theorem](research/note-03/amplification.md) concerns the size of a filter when the error model charges the continuous absolute Fourier tail. It gives matching leading coefficients using a comparison in the complex plane and prolate spheroidal functions.
+
 **Research status.** These are exploratory manuscripts and experiments developed with ChatGPT and Codex. The new arguments are candidate proofs for independent scrutiny. No peer review or priority is claimed. In particular, detecting a given pair of primes would not prove there are infinitely many such pairs. None of these results establishes the Riemann hypothesis.
 
 ## Where to start
@@ -25,6 +27,7 @@ This repository follows a question posed by Michael P. Frank. It began with poly
 | Can a nonlinear rule recover prime weights from zeros without a sieve? | [Five-page note](research/note-02/prime-moments.pdf), [detailed argument and variants](research/note-02/zero-only.md) and [scores for 251–500](research/note-02/scores-251-500.csv) |
 | How would a critical-line hypothesis affect the nonlinear rule? | [Smaller matrix under finite RH](research/note-02/shorter-window.md) and [Gaussian traces in the point model of constantterm/gln](research/note-02/flow-trace.md) |
 | What changes if each step can reuse earlier recovered weights? | [Finite proof and error budget](research/note-03/sequential.md), [proposed asymptotic height and its limits](research/note-03/height.md) and [precision sweep](research/note-03/precision.csv) |
+| Why do small changes in the zeros matter? | [715-bit cutoff and counterexample](research/note-03/precision-threshold.md), [interval checks](research/note-03/cell-threshold.txt) and [optimal growth in a continuous error model](research/note-03/amplification.md) |
 | Could point heights replace a zero list? | [Conditional trace calculation and an obstruction to using finitely many noisy samples](research/note-03/point-heights.md) |
 
 The [initial continuation draft](research/next-results.md) is preserved as written, including its original working-draft label. The audits identify which statements were checked and specify the order of limits. The [website snapshot](site/) preserves the first edition. The [new source](web/) reuses its assets. Updating this research archive does not deploy the website.
@@ -59,6 +62,7 @@ python -B scripts/verify_christoffel.py
 python -m pip install --only-binary=:all: python-flint==0.9.0
 python -B scripts/recover_table.py --ordinates research/note-03/ordinates-740.txt
 python -B scripts/audit_table.py
+python -B scripts/cell_threshold.py
 ```
 
 The [earlier calculation guide](research/note-02/README.md) and [table verification guide](research/note-03/README.md) give expected outputs and rebuild instructions. The original site works by opening `site/index.html` locally. With Node.js 18 or later, `node scripts/smoke.js site` checks the bundled assets and simulated page controls.

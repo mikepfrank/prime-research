@@ -4,7 +4,7 @@
 
 Extract the archive and open `index.html`. All data, fonts, styles and scripts are local. A GitHub link leads to the wider project. The top figure maps the integers in order from the innermost ring outwards. Choose a mark or select an integer in the grid. On a keyboard the arrows move by one or ten, Page Up and Page Down by 100, and Home and End select the two endpoints. The precision slider selects among 19 recorded runs. The chart does not estimate intermediate settings.
 
-The first edition is preserved as `original.html` with all 13 supporting files unchanged. Links ending in `#experiment` on the new home page forward to the original sieve with JavaScript enabled. The second edition adds the other two PDFs, recorded results and a smaller `files/verify-prime-table.zip` for checking the finite calculation. That download includes its own instructions. See the [third note](../research/note-03/README.md) for the mathematical scope of the checks.
+The first edition is preserved as `original.html` with all 13 supporting files unchanged. Links ending in `#experiment` on the new home page forward to the original sieve with JavaScript enabled. The second edition adds the other two PDFs, recorded results and a smaller `files/verify-prime-table.zip` for checking the finite calculation and the [715-bit follow-up](../research/note-03/precision-threshold.md). That download includes its own instructions. See the [third note](../research/note-03/README.md) for the mathematical scope of the checks.
 
 ## Build locally
 

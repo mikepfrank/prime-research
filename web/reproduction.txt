@@ -1,7 +1,7 @@
 Prime spectra
 A prime table from 79 zeta zeros
 
-This bundle contains the finite calculation and two checks. All paths are
+This bundle contains the finite calculation and its checks. All paths are
 relative to the directory containing this file. Use Python 3.12 in a virtual
 environment. Install the binary FLINT package once.
 
@@ -27,6 +27,12 @@ both use FLINT for interval arithmetic and special functions.
 Repeat all 19 settings of the precision experiment.
 
 python -B scripts/table_precision.py --csv my-precision.csv
+
+Check the 715-bit cutoff for the specified independent input intervals.
+This includes a separate check with two inputs at 714 bits. The expected
+output is in research/note-03/cell-threshold.txt.
+
+python -B scripts/cell_threshold.py
 
 The display in the website uses the archived results. Some last digits may
 vary with software versions. See research/note-03/verification.txt for the
