@@ -35,6 +35,8 @@ For a numerical example, at half critical width the proposed floor is $1/2$. The
 
 Throughout, the common random model has $m$ consecutive Fourier frequencies, $n$ independent phases, $m/n\to\alpha$, and entries of modulus $1/\sqrt n$. The eigenvalue distribution counts all $n$ column modes. Computations below remove the $n-m$ exact zero modes when $m<n$. The scripts and tables are diagnostic. They cannot decide the logarithmic limits.
 
+For the separate question of the smallest positive eigenvalue and the unregularized trace at finite dimensions, see the [random-matrix estimates](random-extremes.md) and the [primorial cost calculation](primorial-energy.md). Their different scales at critical width illustrate why the comparison of weak limits cannot answer that question.
+
 ## Numerical checks
 
 Run the following commands from the project root with [the Python dependencies](../requirements.txt) installed.

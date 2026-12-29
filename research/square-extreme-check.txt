@@ -1,0 +1,11 @@
+Python 3.12.5  NumPy 2.3.0  SciPy 1.18.1
+PCG64 seed 20261232. All logs divided by sqrt(n).
+Passed 80 direct SVD comparisons. Bounds use row/column norms and Frobenius norm.
+    n  trials  lower mean  upper mean   lower SE   upper SE  mean log budget
+   64     240    5.984005    6.061579   0.111968   0.112010         5.541719
+  256     144    7.105373    7.147448   0.151294   0.151275         6.800874
+ 1024      80    7.165020    7.187006   0.209191   0.209204         6.970397
+ 2048      48    7.109186    7.125519   0.213405   0.213445         6.957037
+2*pi*bridge range on 4096 steps, mean of 10000 paths 7.770069 (SE 0.017010).
+Continuum 2*pi*bridge range, theoretical mean 7.874805.
+Sampling errors exclude finite matrix size, grid discretization and roundoff.

@@ -17,9 +17,19 @@ This repository follows a question posed by Michael P. Frank. It began with poly
 | What changes if the sieve grows with the input? | [First audit](research/audit-01.md), [false-positive analysis](research/audit-01-extension.md) and [adaptive variant](research/note-02/moving-window.md) |
 | How much energy does spectral interpolation require? | [Second audit](research/audit-02.md), [limiting law](research/spectral-limit.md), [critical width](research/critical-energy.md) and [other widths](research/off-critical-energy.md) |
 | At what bandwidth does the limiting energy needed to reach the error floor become infinite? | [Proposed spectral exponents, proof map and numerical tests](research/spectral-tails.md) |
+| How big is the exact interpolation cost for a sieve using the first few primes? | [Exact arithmetic costs and growth law](research/primorial-energy.md), [integer calculations](research/critical-recurrence-check.txt) and [comparison with random matrices](research/random-extremes.md) |
 | Can a nonlinear rule recover prime weights from zeros without a sieve? | [Five-page note](research/note-02/prime-moments.pdf), [detailed argument and variants](research/note-02/zero-only.md) and [scores for 251–500](research/note-02/scores-251-500.csv) |
 
 The [initial continuation draft](research/next-results.md) is preserved as written, including its original working-draft label. The audits identify which statements were checked and specify the order of limits. The [website snapshot](site/) contains the original experiment only. Updating this research archive does not deploy the website.
+
+## Why the bandwidth and the error tolerance both matter
+
+Suppose the sieve leaves a fraction $\delta$ of the residue classes. In the linear model, the critical bandwidth coefficient is $\pi\delta$. At this width, how much energy must the filter use?
+
+* **Allow a small mean-square error.** The [critical-width argument](research/critical-energy.md) proposes that the best error decreases on the order of $1/\log B$ for large scaled budgets $B$, both in the sparse limit and in the worst case over squarefree moduli.
+* **Require exact interpolation in a finite matrix.** For $W=9699690$, the product of the primes through 19, the [exact computation](research/primorial-energy.md) gives $L_W\approx1.95315\times10^{29}$ in the paper's units, or $B_W=\delta L_W\approx3.34036\times10^{28}$. Two different prime orders give the same fraction. The computation uses polynomial coefficients and avoids a dense matrix of dimension 1,658,880.
+
+Below critical width the matrix rank already forces a positive error floor. The [working proof of a second threshold](research/spectral-tails.md) proposes that the energy required to reach that floor in the sparse limit changes from finite to infinite at $4/\pi-1$ of critical width. The behavior exactly at that fraction remains open in these notes.
 
 ## What the experiments show
 
