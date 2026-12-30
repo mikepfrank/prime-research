@@ -1,0 +1,15 @@
+Shtuka window at n=t=10, integer endpoints 201 330
+Input [211, 221, 227, 229, 233, 239, 247, 251, 253, 263, 269, 271, 277, 281, 283, 293, 307, 311, 313, 317]
+Candidate count, sum, sum of squares [20, 5296, 1422788]
+Untwisted reference [20, 5296, 1422788]
+D bits 326 D mod 8 5
+D = 86386207827181499063899967627185352013197582469122194485494680789326765604594774762883105713055101
+Ordered tuples per contraction 636
+Error count and power sums [6, 1442, 347718, 84119042, 20413539846, 4968738655202, 1212889422572358]
+Untwisted signed test function agrees on all powers and weight
+Missed [223, 241, 257]
+Spurious [221, 247, 253]
+Weights below use floors in units of 10^-24.
+Full mass 425907319762103359493032 signed -288712047190584375444852 error 137200032494530849381380
+Positive-sign mass fraction (rounded) 0.161062355829
+After correction, error count and scaled mass 0 0

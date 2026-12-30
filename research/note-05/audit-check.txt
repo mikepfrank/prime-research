@@ -1,0 +1,11 @@
+Rational log enclosures matched all scaled weights 5..1800
+Direct subgroup enumerations, ordered slope pairs 819
+Differences tested at actual window levels 1..14 1987
+Synthetic six-error example verified against sieve
+Note 02 at threshold 0.75 on 251..500. Candidates 50
+Missed [] spurious [270, 282, 312, 348, 352, 360, 432, 462]
+All 8192 labelings of 13..25 recovered, including empty and full
+Levels 1..14, fixed tests 56 seeded error-location tests 126
+Untwisted signed test function agreed on all audited sets
+Height proxy m*z=1, thresholds 0..329, scaled first two moments [111433251428011256361769946, 29584793360046027465862554328]
+All reference checks passed.

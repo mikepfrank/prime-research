@@ -1,0 +1,25 @@
+S3 E stabilizer size 1 delta 1/6 b 0
+S3 T stabilizer size 3 delta 1 b 0
+S3 R stabilizer size 1 delta 1/6 b 1
+S3 x S3, nine classes checked, (R,R) has delta 1/36 and b 2
+Group of order 24 classes checked 5 max b 1
+Group of order 120 classes checked 7 max b 1
+Root counts and normalized character check through 3000 passed
+Three roots modulo 31 [4, 7, 20]
+Three roots modulo 277 [152, 181, 221]
+Three roots modulo 7927 [2760, 6324, 6770]
+7927 and 8587 = 31 * 277 have the same E signature in window 20
+Squarefree and coprime to 6. Each fraction is genuine primes / all matching integers.
+level   lower    upper    E                T                R
+   10      201      330    5/5              11/20            4/6
+   15     1531     2523    25/25            63/153           40/54
+   20     7899    13022    92/100           276/777          186/248
+   25    31608    52112    322/358          966/3120         639/905
+   30   105678   174232    986/1121         2907/10420       1879/2818
+   40   812468  1339533    6313/7495        18976/80105      12658/19678
+   50  4430062  7303936    30669/37333      92388/436790     61508/99490
+Heuristic finite comparison at level 50 (no Euler-product tail bound)
+Truncated central product 0.74066289
+E precision 0.821498, leading expression 0.794930
+T precision 0.211516, leading expression 0.214969
+R precision 0.618233, leading expression 1.748310

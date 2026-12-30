@@ -8,6 +8,8 @@ This repository follows a question posed by Michael P. Frank. It began with poly
 
 **[Download the second website edition](https://github.com/mikepfrank/prime-research/raw/main/releases/prime-spectra-netlify-v2.zip)** and open `index.html` after extraction. Inspect each recovered weight, vary the precision across 19 saved runs or return to the original interactive sieve. The package works offline. [Build and browser tests](web/README.md)
 
+**[Can a shtuka check a prime list?](research/note-05/output/pdf/frobenius-and-primes.pdf)** The [fifth note](research/note-05/README.md) finds all six errors in a proposed list that matches the prime count, sum and sum of squares. It also explains why a fixed set of normalized Frobenius labels can admit increasingly many composites. The finite arithmetic and fixed-field arguments stand independently of the conditional deductions from the Lean project `constantterm/gln`.
+
 **[Which zeros identify primes?](research/note-04/output/pdf/which-zeros.pdf)** The [fourth note](research/note-04/README.md) returns to the original rational equations. Why does choosing the shortest real solution eventually miss even genuine prime witnesses? How much can a periodic constraint help? The note constructs an analytic function whose real zeros are precisely the primes, connects its coefficients to zeta values, and relates the speed of convergence to the smallest rational witness.
 
 **[Can we evaluate the function without a prime list?](research/note-04/no-prime-list.md)** The displayed sum needs the primes. The follow-up obtains its coefficients from ordinary sums over integers. Two high-precision moments recover all 95 primes through 500 and then 503, starting from an empty list. A separate experiment removes each of the 95 entries in turn and identifies the missing one. The recovery can work directly with the moments.
@@ -23,6 +25,7 @@ This repository follows a question posed by Michael P. Frank. It began with poly
 | Question | Reading |
 | --- | --- |
 | Why can tests over every completion miss composites? | [Original paper, §§1–3](site/files/Prime-Detection-and-Spectral-Resolution.pdf) and [LaTeX](source/proof.tex) |
+| What can Frobenius classes tell us about missing rational witnesses? | [Shtuka construction](research/note-05/flags.md), [checking a candidate list](research/note-05/quadratic.md), [fixed fields](research/note-05/fixed-fields.md) and [conditional bounds for growing fields](research/note-05/moving-fields.md) |
 | Can we select better real roots or use a periodic constraint? | [Rational points on real branches](research/note-04/real-branches.md), [one periodic argument](research/note-04/one-phase.md) and [counts through ten million](research/note-04/one-phase-check.txt) |
 | How does the size of a witness affect the analytic function? | [Minimum for the classical 14 equations](research/note-04/pell-height.md), [spectral construction and convergence](research/note-04/rational-spectrum.md) and [independent arithmetic checks](research/note-04/independent-check.txt) |
 | What can a fixed smooth linear filter reconstruct? | [Original paper, §§4–8](site/files/Prime-Detection-and-Spectral-Resolution.pdf) and [interactive example](https://prime-spectra.netlify.app/#experiment) |
@@ -68,6 +71,9 @@ python -B scripts/verify_christoffel.py
 python -B scripts/check_witness_heights.py
 python -B scripts/check_rational_spectrum.py
 python -B scripts/check_one_phase.py
+python -B scripts/check_shtuka_windows.py
+python -B scripts/audit_shtuka_windows.py
+python -B scripts/check_frobenius_filters.py
 python -m pip install --only-binary=:all: python-flint==0.9.0
 python -B scripts/audit_witness_spectrum.py
 python -B scripts/recover_table.py --ordinates research/note-03/ordinates-740.txt
