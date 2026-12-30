@@ -1,0 +1,8 @@
+X=64  lower=8  H=65  k=10  height=2600  precision=128 bits
+Positive zeros checked: 2080
+Hadamard remainder bound: [0.0008602136861 +/- 1.85e-14]
+Endpoints use the integer scale 1000000000000
+Sum of all 57 count widths: 46559461951 / 1000000000000
+Unique counts for all 144115188075855872 subsets by nonnegative widths.
+Prime count on the full interval: 14
+Independent trial-division comparison passed.

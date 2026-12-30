@@ -1,0 +1,9 @@
+Exact Selberg coefficient, inversion and main term checks: 20
+Observed inert product I on prime windows [X,2X)
+       X  primes     I=1      I<=X      I<=X^2      lower median I
+    1000     135       2         5          19          59284484059
+   10000    1033       5        32         147       42515381524867
+  100000    8392      23       186        1156    27261122392622207
+ 1000000   70435      81      1413        9901 24513855786686716627
+Independent inert controls through X=10000 passed.
+The finite windows do not test the asymptotic cutoff.

@@ -1,0 +1,14 @@
+Linear cases, all primitive rational points vs local lifts: 1156
+y^2=t, -9 <= t <= 64, modulus 6561 budget 8
+Ordinary local hits: 29 short hits: [0, 1, 4, 9, 16, 25, 36, 49, 64]
+Two free coordinates, exhaustive joint costs at levels 1..4: 10660
+Infinity trap: all 50 points passed the naive nonzero test,
+all 50 were rejected by the denominator-depth test.
+3-adic digit tests (denominator unrestricted in joint cost)
+ n             Q     5/2   sqrt(7)   floor(sqrt(Q))  least |u|, d<=n
+ 4            81       5         6                9                 13
+ 8          6561       5        75               81                525
+12        531441       5       489              729              20645
+16      43046721       5      4351             6561            1147650
+20    3486784401       5     54725            59049           69066685
+24  282429536481       5    358994           531441         1045557461

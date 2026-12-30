@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prime spectra · How short is a witness?</title>
+<meta name="description" content="Try a rational witness test, explore a box of remainders and count primes in any subset of 8 through 64 with certified intervals from zeta zeros.">
+<meta name="theme-color" content="#f9f8f2">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/witness.css">
+<script defer src="assets/cells.js"></script>
+<script defer src="assets/witness.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="frame mast">
+  <a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="36" alt="">Prime spectra</a>
+  <nav aria-label="Sections">
+    <a href="#roots">Square test</a><a href="#zeta">Prime counter</a>
+    <a href="#library">Notes</a>
+    <a class="external" href="https://github.com/mikepfrank/prime-research">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main id="main">
+<noscript><p class="frame">The experiments use JavaScript. Read the <a href="files/how-short-is-a-witness.pdf">illustrated guide</a> or <a href="#library">browse the notes</a> without it.</p></noscript>
+<section class="frame hero" aria-labelledby="title">
+  <div class="intro">
+    <p class="overline">Research note 06 <span> / </span> 30 Dec 2026</p>
+    <h1 id="title">When does<br>a root <em>count?</em></h1>
+    <p class="lead">Seven has a real square root. It even has a square root modulo every power of three. Yet no fraction squares to seven.</p>
+    <p class="body">What separates a rational witness from a convincing local match? Try measuring how small its numerator and denominator can be.</p>
+    <div class="actions"><a class="button" href="#roots">Try an integer <span aria-hidden="true">↓</span></a>
+      <a class="textlink" href="files/how-short-is-a-witness.pdf">Read the guide <small>PDF</small></a></div>
+  </div>
+  <figure class="box-demo" aria-labelledby="box-title">
+    <div class="figure-label"><h2 id="box-title">A box of remainders</h2><span class="tag">MOD 729</span></div>
+    <div class="plots">
+      <div><h3>5/2</h3><svg id="left-plot" viewBox="-9 -9 218 218" role="img" aria-label="Rational direction"></svg>
+        <p><b id="left-count">60</b> distinct</p></div>
+      <div><h3>√7</h3><svg id="right-plot" viewBox="-9 -9 218 218" role="img" aria-label="Modular square root of seven"></svg>
+        <p><b id="right-count">100</b> distinct</p></div>
+    </div>
+    <div class="slider"><label for="side">Grid size</label><input type="range" id="side" min="3" max="30" value="10">
+      <output id="size" for="side">10 × 10</output></div>
+    <p class="caption" id="box-caption" aria-live="polite">Points with equal remainders are linked. Increase the grid size to look for the first repeat on the right.</p>
+    <details><summary>What does a line mean?</summary>
+      <p>Moving <i>d</i> steps to the right and <i>u</i> up preserves the remainder when <i>u − zd</i> is a multiple of 729. On the left, <i>z</i> is 367, since twice 367 leaves remainder 5. On the right, <i>z</i> is 175, whose square leaves remainder 7. Only the left direction has a fixed small rational description as the modulus grows.</p>
+      <p>Dots in each square have coordinates from zero to one less than the side length. Each line joins consecutive points with the same remainder. A collision gives a small congruence. An extra size check is needed to turn it into a rational solution.</p>
+    </details>
+  </figure>
+</section>
+
+<section id="roots" class="frame part" aria-labelledby="root-title">
+  <div class="chapter"><p class="overline">01 <span>/</span> Local and rational</p>
+    <h2 id="root-title">Is there a fraction?</h2>
+    <p class="lead">Take <i>y² = x</i>. Of 74 inputs, 29 have a square root modulo 6,561. Just nine have a rational solution with numerator and denominator at most 8 in absolute value.</p>
+  </div>
+  <div class="duo">
+    <div>
+      <div class="row"><h3>Choose an input</h3><button type="button" class="link-button" id="reset-root">Return to 7</button></div>
+      <div id="numbers" class="numbers" role="group" aria-label="Integer input, negative nine through sixty-four"></div>
+      <ul class="legend">
+        <li><span class="key exact"></span>Rational square</li>
+        <li><span class="key local"></span>Local match only</li>
+        <li><span class="key"></span>No local match</li>
+      </ul>
+    </div>
+    <div class="root-detail" aria-live="polite" aria-atomic="true">
+      <p class="kicker">Selected equation</p>
+      <h3 id="equation">y² = 7</h3>
+      <dl class="facts"><div><dt>Real root</dt><dd id="real"></dd></div>
+        <div><dt>Root modulo 6,561</dt><dd id="residue"></dd></div>
+        <div><dt>Smallest matching size</dt><dd id="cost"></dd></div>
+        <div><dt>Rational witness of size ≤ 8</dt><dd id="decision"></dd></div>
+      </dl>
+      <p id="why"></p>
+    </div>
+  </div>
+  <details class="under"><summary>Why a size limit turns a congruence into a proof</summary>
+    <p>For a root <i>z</i> modulo 6,561, look for a positive integer <i>d</i> and an integer <i>u</i> with <i>dz ≡ u</i>. The size of the match is the larger of <i>d</i> and <i>|u|</i>. We minimize across all roots. At size 8 or less, the absolute value of <i>u² − xd²</i> is at most 4,160 on this grid. If it is divisible by 6,561 it must be zero, and <i>u/d</i> is an exact solution.</p>
+    <p>Every rational square root of an integer is itself an integer. Here all the true ones fit the budget. The <a href="https://github.com/mikepfrank/prime-research/blob/main/research/note-06/lifting.md">general test</a> works for several polynomial equations and protects against a denominator disappearing modulo a prime power.</p>
+  </details>
+</section>
+
+<section class="dark" id="zeta" aria-labelledby="zeta-title">
+  <div class="frame part">
+    <div class="chapter"><p class="overline">02 <span>/</span> Zeta zeros</p>
+      <h2 id="zeta-title">How many primes did you pick?</h2>
+      <p class="lead">Start with a rule or choose any subset of 8 through 64. The counter adds certified intervals computed from 2,080 positive zeta zeros and their conjugates.</p>
+    </div>
+    <div class="presets" role="group" aria-label="Starting selections">
+      <button type="button" data-mask="all">All</button>
+      <button type="button" data-mask="local">Squares mod 6,561</button>
+      <button type="button" data-mask="square">Squares</button>
+      <button type="button" data-mask="plus">Square + 1</button>
+      <button type="button" data-mask="short">At most 20</button>
+      <button type="button" data-mask="none">Clear</button>
+    </div>
+    <div class="duo counter">
+      <div>
+        <div id="choices" class="numbers" role="group" aria-label="Numbers to include in the count"></div>
+        <div class="row answer-tools"><span id="selected-count"></span>
+          <button type="button" class="link-button" id="show-errors" aria-pressed="false">Show mismatches</button></div>
+        <p class="hint" id="compare-hint">Each highlighted number contributes its own interval.</p>
+      </div>
+      <div class="answer" aria-live="polite" aria-atomic="true">
+        <p class="kicker">Certified prime count</p>
+        <div class="countline"><output id="prime-count"></output><p id="prime-den"></p></div>
+        <div class="meter" aria-hidden="true"><span id="meter-fill"></span></div>
+        <p id="interval"></p>
+        <dl class="facts"><div><dt>Primes missed</dt><dd id="missed"></dd></div>
+          <div><dt>Composites selected</dt><dd id="extra"></dd></div></dl>
+        <p id="contrast"></p>
+      </div>
+    </div>
+    <details class="under">
+      <summary>What has been computed in advance?</summary>
+      <p>The browser adds outward-rounded integer bounds for the selected entries. It does not locate the zeros. The associated Python program uses the explicit formula for zeta, includes its pole and trivial zeros, and bounds the omitted terms. A correction removes contributions from higher powers of primes.</p>
+      <p>The widths of all 57 count intervals add up to less than 0.047. Any selection therefore has room for only one possible integer count. The individual intervals also disclose which entries are prime. No prime table was supplied to the spectral calculation. The comparison by trial division followed it.</p>
+      <p>Try <b>Squares</b>. The uncorrected weight is positive because of numbers such as 9 and 25. After the correction the only possible prime count is zero. The weights and counts use different normalizations.</p>
+      <p><a href="files/verify-witnesses.zip" download>Code and data</a> · <a href="files/subset-check.txt">Saved output</a> · <a href="https://github.com/mikepfrank/prime-research/blob/main/research/note-06/pole.md">Derivation</a></p>
+    </details>
+  </div>
+</section>
+
+<section class="frame part result" aria-labelledby="result-title">
+  <div class="chapter"><p class="overline">03 <span>/</span> Research result</p>
+    <h2 id="result-title">A fraction of the primes can suffice.</h2>
+  </div>
+  <div class="duo essay">
+    <div><p class="lead">Could a fixed set of polynomial equations over the rationals define all the integers using short witnesses?</p>
+      <p>Here “short” means that the number of bits needed to write the solution is bounded by a polynomial in the input’s bit length.</p>
+      <p>The square test shows what can go wrong. The equation accepts the noninteger input 1/4, with the short witness 1/2. It cannot enforce integrality.</p>
+    </div>
+    <div><h3>A smaller target</h3>
+      <p>Suppose the equations never accept a noninteger. They may accept composites. If short solutions exist for a fixed positive share of the primes at every sufficiently large scale, a bounded number of copies of the equations can certify every integer.</p>
+      <p>The argument uses a theorem of Kaisa Matomäki about sums of primes. A related test measures the required overlap with zeta zeros. We still lack equations that meet the target.</p>
+      <p><a href="https://github.com/mikepfrank/prime-research/blob/main/research/note-06/cover.md">Read the covering proof <span aria-hidden="true">↗</span></a></p>
+    </div>
+  </div>
+  <details class="under">
+    <summary>What makes existing witnesses so large?</summary>
+    <p>In the rational construction by Bhargava and Burungale, a numerator has to contain certain primes. Extra primes can make the next step much more expensive. Two rational numbers obtained from a point on an elliptic curve must bracket the input in an interval that shrinks rapidly with that numerator.</p>
+    <p>Our variant adds a second test and charges only primes that occur in both numerators. On input 1, the first numerator in our example has 37,702 bits. The first trial left an unwanted factor of 101 in the greatest common divisor. The second gave exactly the required multiple, 718,559,100.</p>
+    <p>The change improves the bound on the visible coordinates. The sizes of the auxiliary solutions inside the imported equations remain unknown. Pages 6 and 7 of the <a href="files/how-short-is-a-witness.pdf">guide</a> explain the comparison.</p>
+    <p><a href="files/two-test-check.txt">Arithmetic checks</a> · <a href="https://github.com/mikepfrank/prime-research/blob/main/research/note-06/two-tests.md">Two tests</a> · <a href="https://github.com/mikepfrank/prime-research/blob/main/research/note-06/three-tests.md">The split-prime case</a></p>
+  </details>
+</section>
+<section class="frame part library" id="library" aria-labelledby="lib-title">
+  <p class="overline">04 <span>/</span> Research archive</p>
+  <h2 id="lib-title">Notes &amp; experiments</h2>
+  <div class="books">
+    <a href="files/how-short-is-a-witness.pdf"><span>06</span><b>How short is a witness?</b><small>PDF</small></a>
+    <a href="files/frobenius-and-primes.pdf"><span>05</span><b>Can a shtuka check a prime list?</b><small>PDF</small></a>
+    <a href="files/which-zeros.pdf"><span>04</span><b>Which zeros identify primes?</b><small>PDF</small></a>
+    <a href="files/prime-table.pdf"><span>03</span><b>Recovering a prime table in order</b><small>PDF</small></a>
+    <a href="files/prime-moments.pdf"><span>02</span><b>Prime moments</b><small>PDF</small></a>
+    <a href="files/Prime-Detection-and-Spectral-Resolution.pdf"><span>01</span><b>Prime detection and spectral resolution</b><small>PDF</small></a>
+  </div>
+  <div class="extras"><a href="files/verify-witnesses.zip" download>Verification package <small>ZIP</small></a>
+    <a href="table.html">79-zero table &amp; precision experiment</a>
+    <a href="original.html#experiment">Original spectral sieve</a></div>
+  <p class="scope">Research initiated by Michael P. Frank and developed with ChatGPT and Codex. These are drafts for review. The finite counts are separate from the conditional interpretation of flag geometry. We claim no computational advantage over a sieve and no proof of a conjecture on zeta zeros.</p>
+</section>
+</main>
+<footer class="frame"><a href="#top" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Prime spectra</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

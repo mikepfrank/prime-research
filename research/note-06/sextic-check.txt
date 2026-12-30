@@ -1,0 +1,12 @@
+Model, primes through 2000000 (floating point, analytic tails only)
+mean log(g/M)   13.66322748   upper tail bound 0.00009305
+no r>25 square  0.94961356   absolute tail bound 0.00000300
+Observed prime windows [X,2X)
+       X   primes    mean log(g/M)  no large sq  mean log M   #T
+    1000      135    13.804217       0.933333     46.548698     119
+   10000     1033    13.566484       0.954501     60.625800     563
+  100000     8392    13.652213       0.946854     74.361016    2223
+ 1000000    70435    13.672426       0.949358     88.156851    7956
+ 5000000   316066    13.660878       0.949795     97.827152   19189
+Independent factor-by-factor controls passed through X=10000.
+These data describe M, not the size of any computed witness.

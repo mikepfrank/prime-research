@@ -1,0 +1,17 @@
+X=64  lower=8  H=65  k=10  height=2600  precision=128 bits
+Positive zeros checked: 2080
+Hadamard remainder bound: [0.0008602136861 +/- 1.85e-14]
+Mask                statistic    enclosure                   integer
+all                 count        [14.0 +/- 0.0231]           14
+all                 pole         [0.187 +/- 7.31e-4]
+3-adic squares      count        [6.0 +/- 9.37e-3]           6
+3-adic squares      pole         [0.080 +/- 1.18e-4]
+squares             count        [+/- 2.70e-3]               0
+squares             pole         [+/- 3.27e-5]
+square plus 1       count        [2.00 +/- 1.67e-3]          2
+square plus 1       pole         [0.0301 +/- 4.77e-5]
+reciprocal B=20     count        [4.00 +/- 2.93e-3]          4
+reciprocal B=20     pole         [0.0937 +/- 8.64e-5]
+squares             uncorrected  [0.0345 +/- 3.07e-5]
+All comparison values lie inside the spectral balls.
+The square control is zero only after the prime-power correction.

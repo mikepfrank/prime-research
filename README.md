@@ -6,6 +6,10 @@ This repository follows a question posed by Michael P. Frank. It began with poly
 
 [Explore the original experiment](https://prime-spectra.netlify.app/) · [First paper](site/files/Prime-Detection-and-Spectral-Resolution.pdf) · [Second note](research/note-02/prime-moments.pdf) · [A prime table from 79 zeta zeros](research/note-03/prime-table.pdf)
 
+**[How short is a witness?](research/note-06/output/pdf/how-short-is-a-witness.pdf)** The [sixth note](research/note-06/README.md) gives a smaller target for defining the integers with short rational solutions. A fixed system that excludes every noninteger only needs short solutions for a fixed positive fraction of the primes at all large scales. It may admit composites. The note relates this condition to a sum over zeta zeros and studies how the choice of equations affects the cost of a witness. The required short definition remains open in this study.
+
+**[Download the third website edition](https://github.com/mikepfrank/prime-research/raw/main/releases/prime-spectra-netlify-v3.zip)** and open `index.html` after extraction. Look for repeated remainders, compare real, modular and rational square roots, or choose any subset of 8 through 64 and inspect its certified prime count. The earlier experiments are included. [Build instructions, checks and proof status](research/note-06/README.md)
+
 **[Download the second website edition](https://github.com/mikepfrank/prime-research/raw/main/releases/prime-spectra-netlify-v2.zip)** and open `index.html` after extraction. Inspect each recovered weight, vary the precision across 19 saved runs or return to the original interactive sieve. The package works offline. [Build and browser tests](web/README.md)
 
 **[Can a shtuka check a prime list?](research/note-05/output/pdf/frobenius-and-primes.pdf)** The [fifth note](research/note-05/README.md) finds all six errors in a proposed list that matches the prime count, sum and sum of squares. It also explains why a fixed set of normalized Frobenius labels can admit increasingly many composites. The finite arithmetic and fixed-field arguments stand independently of the conditional deductions from the Lean project `constantterm/gln`.
@@ -24,6 +28,9 @@ This repository follows a question posed by Michael P. Frank. It began with poly
 
 | Question | Reading |
 | --- | --- |
+| How can a fraction of the primes suffice? | [Covering proof](research/note-06/cover.md), [spectral criterion](research/note-06/pole.md) and [finite counts](research/note-06/subset-check.txt) |
+| How costly are the elliptic witnesses? | [Original lower bound](research/note-06/endpoints.md), [two tests](research/note-06/two-tests.md) and [a variant using both coordinates](research/note-06/three-tests.md) |
+| Can a flag measure the cost of a rational solution? | [Finite lifts](research/note-06/lifting.md), [rank curves](research/note-06/full-curve.md) and [conditional analysis of averaged flags](research/note-06/orientations.md) |
 | Why can tests over every completion miss composites? | [Original paper, §§1–3](site/files/Prime-Detection-and-Spectral-Resolution.pdf) and [LaTeX](source/proof.tex) |
 | What can Frobenius classes tell us about missing rational witnesses? | [Shtuka construction](research/note-05/flags.md), [checking a candidate list](research/note-05/quadratic.md), [fixed fields](research/note-05/fixed-fields.md) and [conditional bounds for growing fields](research/note-05/moving-fields.md) |
 | Can we select better real roots or use a periodic constraint? | [Rational points on real branches](research/note-04/real-branches.md), [one periodic argument](research/note-04/one-phase.md) and [counts through ten million](research/note-04/one-phase-check.txt) |
@@ -39,7 +46,7 @@ This repository follows a question posed by Michael P. Frank. It began with poly
 | Why do small changes in the zeros matter? | [715-bit cutoff and counterexample](research/note-03/precision-threshold.md), [interval checks](research/note-03/cell-threshold.txt) and [optimal growth in a continuous error model](research/note-03/amplification.md) |
 | Could point heights replace a zero list? | [Conditional trace calculation and an obstruction to using finitely many noisy samples](research/note-03/point-heights.md) |
 
-The [initial continuation draft](research/next-results.md) is preserved as written, including its original working-draft label. The audits identify which statements were checked and specify the order of limits. The [website snapshot](site/) preserves the first edition. The [new source](web/) reuses its assets. Updating this research archive does not deploy the website.
+The [initial continuation draft](research/next-results.md) is preserved as written, including its original working-draft label. The audits identify which statements were checked and specify the order of limits. The [website snapshot](site/) preserves the first edition. The [second](web/) and [third](research/note-06/edition/) editions reuse its assets. Updating this research archive does not deploy the website.
 
 ## Why the bandwidth and the error tolerance both matter
 
@@ -79,6 +86,8 @@ python -B scripts/audit_witness_spectrum.py
 python -B scripts/recover_table.py --ordinates research/note-03/ordinates-740.txt
 python -B scripts/audit_table.py
 python -B scripts/cell_threshold.py
+python -B scripts/check_two_tests.py
+python -B scripts/export_witness_counts.py
 ```
 
 The [earlier calculation guide](research/note-02/README.md), [table verification guide](research/note-03/README.md) and [rational witness guide](research/note-04/README.md) give expected outputs and rebuild instructions. The original site works by opening `site/index.html` locally. With Node.js 18 or later, `node scripts/smoke.js site` checks the bundled assets and simulated page controls.

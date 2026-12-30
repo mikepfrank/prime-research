@@ -1,0 +1,7 @@
+Odd labels on 3..27: 8192 distinct D: 768
+Complete decodings on 5..17: 8192
+5..1000, x*x = 1 mod 24: predictions 332 D bits 1432
+Missed 0 spurious 166
+All sign and power-boundary checks passed.
+Pairs of cylinder sets for all cyclic quotients of sizes 1..8: 260100
+Minimum symmetric difference 1/d attained for d=1..8.

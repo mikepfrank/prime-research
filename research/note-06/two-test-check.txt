@@ -1,0 +1,13 @@
+18 exact doublings in Q(d), norm squares and inert-prime checks passed.
+Formal parameter quotients at 2: 40
+k=1, g(k)= 179639775 first numerator bits: 37702
+  R index 60 coefficient 0 common numerator gcd 72574469100 ratio to 4g 101
+  R index 40 coefficient -2 common numerator gcd 718559100 ratio to 4g 1
+  v2(T), v2(Y-k), v2((k-Y)/T): 3 14 11
+The extra factor 101 survives the first trial, and none survives the second.
+Three-probe support checks: 50 nonempty shared supports above 25: 8
+Spurious support with a alone, a+b alone: 2 2
+First extraneous part for a alone (index, k, excess): (10, 5, 419)
+Three-square test vs enumeration: 319 distinct rationals.
+Small separation boxes: 5406 wrong readings excluded.
+No solution of the imported Diophantine equations is claimed here.
